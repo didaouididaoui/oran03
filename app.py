@@ -6635,7 +6635,7 @@ elif menu == M_COORDINATOR or "المنسق" in menu:
             ])
             sem_pdf_html = f"<div style='border:2px solid #000;padding:16px;'><h3 style='text-align:center;margin:0;'>رزنامة الندوات الداخلية لمادة الرياضيات</h3><p style='text-align:center;margin:4px 0 12px 0;'><b>ثانوية {high_school_c}</b> — الموسم الدراسي {s_year_c}</p><table style='width:100%;border-collapse:collapse;font-size:11px;'><thead><tr style='background:#f1f5f9;'><th style='border:1px solid #000;padding:6px;'>م</th><th style='border:1px solid #000;padding:6px;'>التاريخ والساعة</th><th style='border:1px solid #000;padding:6px;'>الأستاذ المؤطر</th><th style='border:1px solid #000;padding:6px;'>الموضوع</th><th style='border:1px solid #000;padding:6px;'>الأساتذة الحاضرون</th></tr></thead><tbody>{sem_rows_html}</tbody></table></div>"
             s_pdf_b, s_pdf_m = convert_html_to_pdf(sem_pdf_html)
-         col_sem_pdf.download_button("🖨️ تحميل رزنامة الندوات الداخلية (PDF)", data=s_pdf_b, file_name=f"رزنامة_الندوات_الداخلية_{high_school_c.replace(' ', '_')}.{'pdf' if s_pdf_m == 'application/pdf' else 'html'}", mime=s_pdf_m, width="stretch")  
+            col_sem_pdf.download_button("🖨️ تحميل رزنامة الندوات الداخلية (PDF)", data=s_pdf_b, file_name=f"رزنامة_الندوات_الداخلية_{high_school_c.replace(' ', '_')}.{'pdf' if s_pdf_m=='application/pdf' else 'html'}", mime=s_pdf_m, width="stretch")
 # ----------------- التذييل -----------------
 st.sidebar.divider()
 if st.sidebar.button("🚪 تسجيل الخروج / العودة للواجهة الرسمية",width="stretch", key="sidebar_logout_btn"):
