@@ -553,17 +553,17 @@ if not st.session_state.entered:
         c_space1, col_enter, col_info, col_exit, c_space2 = st.columns([0.4, 2.2, 2.0, 2.0, 0.4])
 
         with col_enter:
-            if st.button("🚪 الدخول إلى المنظومة", type="primary", use_container_width=True, key="gov_enter_btn"):
+            if st.button("🚪 الدخول إلى المنظومة", type="primary",width="stretch", key="gov_enter_btn"):
                 st.session_state.entered = True
                 st.rerun()
 
         with col_info:
             # زر توجيهي إضافي مطابق للزر البنفسجي في الصورة
-            if st.button("📘 دليل الاستخدام السريع", use_container_width=True, key="gov_guide_btn"):
+            if st.button("📘 دليل الاستخدام السريع",width="stretch", key="gov_guide_btn"):
                 st.info("💡 المنظومة تتيح لك: استيراد قوائم ونقاط إكسل تلقائياً، توليد بطاقات المتابعة الفردية، واستخراج مخطط الجلوس الذكي وشبكة التفتيش الرسمية.")
 
         with col_exit:
-            if st.button("❌ الخروج من التطبيق", type="secondary", use_container_width=True, key="gov_exit_btn"):
+            if st.button("❌ الخروج من التطبيق", type="secondary",width="stretch", key="gov_exit_btn"):
                 exit_box = """
                 <div style="text-align:center; padding: 20px; margin-top:20px; background:#fef2f2; border-radius:10px; border:1px solid #ef4444; color:#991b1b; font-weight:800;">
                     🔒 تم تسجيل الخروج بنجاح. شكراً لاهتمامكم بالرقمنة البيداغوجية لمادة الرياضيات.
@@ -1751,7 +1751,7 @@ elif menu == M_DIAGNOSTIC:
                     edited_grid_df = st.data_editor(
                         pd.DataFrame(editor_rows),
                         column_config=col_config_dict,
-                        use_container_width=True,
+                       width="stretch",
                         height=520,
                         key=f"data_editor_grid_{class_id}"
                     )
@@ -2518,7 +2518,7 @@ elif menu == M_IMPACT:
                     file_name=f"لوحة_قياس_أثر_المعالجة_{sel_class.replace(' ', '_')}.{pdf_res_ext}",
                     mime=pdf_res_mime,
                     type="primary",
-                    use_container_width=True,
+                   width="stretch",
                     key="btn_impact_pdf_final"
                 )
 
@@ -2541,7 +2541,7 @@ elif menu == M_IMPACT:
                     data=out_xls_impact.getvalue(), #  تم التصحيح باستخدام المتغير الصحيح
                     file_name=f"إحصائيات_قياس_الأثر_{sel_class.replace(' ', '_')}.xlsx",
                     mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                    use_container_width=True,
+                   width="stretch",
                     key="btn_impact_xls_final"
                  )
 
@@ -2659,7 +2659,7 @@ elif menu == M_IMPACT:
                 file_name=f"تقرير_التحليل_البيداغوجي_{sel_class.replace(' ', '_')}.{rep_ext}",
                 mime=rep_mime,
                 type="primary",
-                use_container_width=True,
+               width="stretch",
                 key="btn_dl_pedagogical_report_pdf"
             )
 
@@ -3919,7 +3919,7 @@ elif menu == M_FOLLOWUP:
                         data=excel_data,
                         file_name=f"شبكة_متابعة_الكفاءات_{c_info['class_name']}.xlsx",
                         mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                        use_container_width=True,
+                       width="stretch",
                         type="primary",
                         key="btn_dl_all_excel"
                     )
@@ -3932,7 +3932,7 @@ elif menu == M_FOLLOWUP:
                         data=pdf_bytes,
                         file_name=f"شبكة_متابعة_الكفاءات_{c_info['class_name']}.{pdf_ext}",
                         mime=pdf_mime,
-                        use_container_width=True,
+                       width="stretch",
                         type="primary",
                         key="btn_dl_all_pdf"
                     )
@@ -4667,6 +4667,9 @@ elif menu == M_INSPECTOR:
 # ==============================================================================
 # 13. دفتر التقويم البيداغوجي الرسمي (وفق المنشور الوزاري رقم 1613)
 # ==============================================================================
+# ==============================================================================
+# 13. دفتر التقويم البيداغوجي الرسمي (وفق المنشور الوزاري رقم 1613)
+# ==============================================================================
 elif menu == M_GRADEBOOK:
     st.header("📒 دفتر التقويم البيداغوجي والمراقبة المستمرة")
     st.caption("صُمم وفقاً لمراسلة الأمين العام لوزارة التربية الوطنية رقم 1613/و.ت.و/أ.ع المتضمنة ترتيبات التقويم البيداغوجي.")
@@ -4683,7 +4686,7 @@ elif menu == M_GRADEBOOK:
         with col_t:
             sel_term = st.selectbox("📅 الفصل الدراسي:", ["الفصل الأول", "الفصل الثاني", "الفصل الثالث"], key="gb_term_sel")
         with col_hs:
-            high_school_name = st.text_input("اسم الثانوية:", value="ثانوية ....................", key="gb_hs_name")
+            high_school_name = st.text_input("اسم الثانوية:", value="ثانوية الشهيد قوديد احمد", key="gb_hs_name")
         with col_tch:
             teacher_name = st.text_input("الأستاذ(ة):", value="ديداوي سومية", key="gb_tch_name")
 
@@ -4703,21 +4706,22 @@ elif menu == M_GRADEBOOK:
 
         records_map = {r["student_id"]: r for r in records}
 
-        # بناء البيانات للجدول المحرر
+        # بناء البيانات للجدول المحرر بدون أي قيم افتراضية (فارغة افتراضياً)
         table_rows = []
         for s in students:
             sid = s["id"]
             rec = records_map.get(sid, None)
             
-            beh = float(rec["behavior"]) if rec and rec["behavior"] is not None else 3.0
-            att = float(rec["attendance"]) if rec and rec["attendance"] is not None else 3.0
-            tool = float(rec["tools"]) if rec and rec["tools"] is not None else 3.0
-            book = float(rec["notebook"]) if rec and rec["notebook"] is not None else 3.0
-            part = float(rec["participation"]) if rec and rec["participation"] is not None else 3.0
-            hw = float(rec["homework"]) if rec and rec["homework"] is not None else 5.0
+            beh = float(rec["behavior"]) if rec and rec["behavior"] is not None else None
+            att = float(rec["attendance"]) if rec and rec["attendance"] is not None else None
+            tool = float(rec["tools"]) if rec and rec["tools"] is not None else None
+            book = float(rec["notebook"]) if rec and rec["notebook"] is not None else None
+            part = float(rec["participation"]) if rec and rec["participation"] is not None else None
+            hw = float(rec["homework"]) if rec and rec["homework"] is not None else None
             
-            # المراقبة المستمرة = مجموع المؤشرات الستة
-            cont_calc = round(beh + att + tool + book + part + hw, 2)
+            # حساب المراقبة المستمرة فقط إذا كانت هناك نقاط مدخلة
+            active_m = [m for m in [beh, att, tool, book, part, hw] if m is not None]
+            cont_calc = round(sum(active_m), 2) if active_m else None
             
             t1 = float(rec["test1"]) if rec and rec["test1"] is not None else None
             t2 = float(rec["test2"]) if rec and rec["test2"] is not None else None
@@ -4734,8 +4738,8 @@ elif menu == M_GRADEBOOK:
                 
             ex = float(rec["exam"]) if rec and rec["exam"] is not None else None
             
-            # المعدل الفصلي الرسمي = (المراقبة المستمرة + معدل الفروض + الاختبار * 2) / 4
-            if t_avg is not None and ex is not None:
+            # المعدل الفصلي الرسمي
+            if cont_calc is not None and t_avg is not None and ex is not None:
                 final_term_avg = round((cont_calc + t_avg + (ex * 2.0)) / 4.0, 2)
             else:
                 final_term_avg = None
@@ -4770,15 +4774,14 @@ elif menu == M_GRADEBOOK:
         with tab_edit_grades:
             st.markdown("""
             <div class="art-card" style="border-right-color:#10B981; padding:10px 15px; margin-bottom:12px;">
-                💡 <b>توجيه وزاري:</b> علامة <b>المراقبة المستمرة (20)</b> تُحسب تلقائياً بجمع مؤشرات الأداء الستة (3+3+3+3+3+5).<br>
-                و<b>المعدل الفصلي</b> يُحسب تلقائياً بالقانون الرسمي: <code>[المراقبة المستمرة + معدل الفروض + (الاختبار × 2)] ÷ 4</code>.
+                💡 <b>تنبيه:</b> تم إلغاء الملء التلقائي. تظل الخانات فارغة حتى تقوم بإدخال النقاط بنفسك.
             </div>
             """, unsafe_allow_html=True)
 
             edited_df = st.data_editor(
                 df_editor,
                 column_config={
-                    "student_id": None, # إخفاء المعرف
+                    "student_id": None,
                     "الاسم و اللقب": st.column_config.TextColumn(disabled=True),
                     "السلوك (/3)": st.column_config.NumberColumn(min_value=0.0, max_value=3.0, step=0.25),
                     "الغيابات (/3)": st.column_config.NumberColumn(min_value=0.0, max_value=3.0, step=0.25),
@@ -4799,170 +4802,232 @@ elif menu == M_GRADEBOOK:
                 key="continuous_data_editor"
             )
 
-            if st.button("💾 حفظ كافة التعديلات وعلامات الفصل في قاعدة البيانات", type="primary"):
-                conn = get_connection()
-                try:
-                    for idx, row in edited_df.iterrows():
-                        sid = row["student_id"]
-                        beh = row["السلوك (/3)"] or 0.0
-                        att = row["الغيابات (/3)"] or 0.0
-                        tool = row["الأدوات (/3)"] or 0.0
-                        book = row["الكراريس (/3)"] or 0.0
-                        part = row["المشاركة (/3)"] or 0.0
-                        hw = row["المهمات والواجبات (/5)"] or 0.0
-                        
-                        cont_val = round(beh + att + tool + book + part + hw, 2)
-                        
-                        t1_val = row["الفرض 1 (/20)"] if pd.notna(row["الفرض 1 (/20)"]) else None
-                        t2_val = row["الفرض 2 (/20)"] if pd.notna(row["الفرض 2 (/20)"]) else None
-                        
-                        if t1_val is not None and t2_val is not None:
-                            t_avg_val = round((t1_val + t2_val) / 2.0, 2)
-                        elif t1_val is not None:
-                            t_avg_val = t1_val
-                        elif t2_val is not None:
-                            t_avg_val = t2_val
-                        else:
-                            t_avg_val = None
+            col_sv, col_clr = st.columns([2.5, 1])
+            with col_sv:
+                if st.button("💾 حفظ كافة التعديلات في قاعدة البيانات", type="primary", use_container_width=True):
+                    conn = get_connection()
+                    try:
+                        for idx, row in edited_df.iterrows():
+                            sid = row["student_id"]
+                            beh = row["السلوك (/3)"] if pd.notna(row["السلوك (/3)"]) else None
+                            att = row["الغيابات (/3)"] if pd.notna(row["الغيابات (/3)"]) else None
+                            tool = row["الأدوات (/3)"] if pd.notna(row["الأدوات (/3)"]) else None
+                            book = row["الكراريس (/3)"] if pd.notna(row["الكراريس (/3)"]) else None
+                            part = row["المشاركة (/3)"] if pd.notna(row["المشاركة (/3)"]) else None
+                            hw = row["المهمات والواجبات (/5)"] if pd.notna(row["المهمات والواجبات (/5)"]) else None
                             
-                        ex_val = row["الاختبار (/20)"] if pd.notna(row["الاختبار (/20)"]) else None
-                        
-                        if t_avg_val is not None and ex_val is not None:
-                            f_avg_val = round((cont_val + t_avg_val + (ex_val * 2.0)) / 4.0, 2)
-                        else:
-                            f_avg_val = None
+                            active_vals = [m for m in [beh, att, tool, book, part, hw] if m is not None]
+                            cont_val = round(sum(active_vals), 2) if active_vals else None
                             
-                        rem_val = str(row["ملاحظات نوعية"]) if pd.notna(row["ملاحظات نوعية"]) else ""
+                            t1_val = row["الفرض 1 (/20)"] if pd.notna(row["الفرض 1 (/20)"]) else None
+                            t2_val = row["الفرض 2 (/20)"] if pd.notna(row["الفرض 2 (/20)"]) else None
+                            
+                            if t1_val is not None and t2_val is not None:
+                                t_avg_val = round((t1_val + t2_val) / 2.0, 2)
+                            elif t1_val is not None:
+                                t_avg_val = t1_val
+                            elif t2_val is not None:
+                                t_avg_val = t2_val
+                            else:
+                                t_avg_val = None
+                                
+                            ex_val = row["الاختبار (/20)"] if pd.notna(row["الاختبار (/20)"]) else None
+                            
+                            if cont_val is not None and t_avg_val is not None and ex_val is not None:
+                                f_avg_val = round((cont_val + t_avg_val + (ex_val * 2.0)) / 4.0, 2)
+                            else:
+                                f_avg_val = None
+                                
+                            rem_val = str(row["ملاحظات نوعية"]) if pd.notna(row["ملاحظات نوعية"]) else ""
 
+                            conn.execute("""
+                                INSERT INTO continuous_evaluations 
+                                (student_id, term, behavior, attendance, tools, notebook, participation, homework, continuous_mark, test1, test2, test_avg, exam, term_avg, remarks)
+                                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                                ON CONFLICT(student_id, term) DO UPDATE SET
+                                    behavior=excluded.behavior,
+                                    attendance=excluded.attendance,
+                                    tools=excluded.tools,
+                                    notebook=excluded.notebook,
+                                    participation=excluded.participation,
+                                    homework=excluded.homework,
+                                    continuous_mark=excluded.continuous_mark,
+                                    test1=excluded.test1,
+                                    test2=excluded.test2,
+                                    test_avg=excluded.test_avg,
+                                    exam=excluded.exam,
+                                    term_avg=excluded.term_avg,
+                                    remarks=excluded.remarks
+                            """, (sid, sel_term, beh, att, tool, book, part, hw, cont_val, t1_val, t2_val, t_avg_val, ex_val, f_avg_val, rem_val))
+                        
+                        conn.commit()
+                        st.success(f"✅ تم حفظ التعديلات بنجاح!")
+                        st.rerun()
+                    finally:
+                        conn.close()
+
+            with col_clr:
+                # زر مسح الأرقام القديمة المخزنة في قاعدة البيانات بنقرة واحدة
+                if st.button("🧹 تفريغ جميع نقاط هذا الفوج", use_container_width=True):
+                    conn = get_connection()
+                    try:
                         conn.execute("""
-                            INSERT INTO continuous_evaluations 
-                            (student_id, term, behavior, attendance, tools, notebook, participation, homework, continuous_mark, test1, test2, test_avg, exam, term_avg, remarks)
-                            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                            ON CONFLICT(student_id, term) DO UPDATE SET
-                                behavior=excluded.behavior,
-                                attendance=excluded.attendance,
-                                tools=excluded.tools,
-                                notebook=excluded.notebook,
-                                participation=excluded.participation,
-                                homework=excluded.homework,
-                                continuous_mark=excluded.continuous_mark,
-                                test1=excluded.test1,
-                                test2=excluded.test2,
-                                test_avg=excluded.test_avg,
-                                exam=excluded.exam,
-                                term_avg=excluded.term_avg,
-                                remarks=excluded.remarks
-                        """, (sid, sel_term, beh, att, tool, book, part, hw, cont_val, t1_val, t2_val, t_avg_val, ex_val, f_avg_val, rem_val))
-                    
-                    conn.commit()
-                    st.success(f"✅ تم بنجاح حفظ نقاط {sel_term} لجميع تلاميذ القسم!")
-                    st.rerun()
-                finally:
-                    conn.close()
+                            UPDATE continuous_evaluations 
+                            SET behavior=NULL, attendance=NULL, tools=NULL, notebook=NULL, participation=NULL, homework=NULL,
+                                continuous_mark=NULL, test1=NULL, test2=NULL, test_avg=NULL, exam=NULL, term_avg=NULL, remarks=''
+                            WHERE student_id IN (SELECT id FROM students WHERE class_id = ?) AND term = ?
+                        """, (cid, sel_term))
+                        conn.commit()
+                        st.success("تم تفريغ وحذف كل الأرقام القديمة بنجاح! أصبحت الخانات بيضاء فارغة.")
+                        st.rerun()
+                    finally:
+                        conn.close()
 
         with tab_preview_print:
-            st.markdown("#### 🖨️ استخراج الدفتر كاملاً بصيغة PDF عالية الجودة (طِبق الأصل)")
-            st.caption("يشمل صفحة الغلاف المزخرفة وصفحات رصد النقاط بالترويسة والتذييل الوزاري الرسمي.")
+            st.markdown("#### 🖨️ استخراج الدفتر بصيغة PDF عالية الجودة")
 
-            # دالة إنشاء كود HTML المطابق لصفحات PDF الثلاث
-            def build_full_gradebook_html(df_data, c_row, hs_name, tch_name, term_label):
-                # 1. إحصائيات الفوج
+            # خيار طباعة خانات بيضاء فارغة تماماً
+            blank_mode = st.checkbox("📄 تفريغ خانات التنقيط تماماً في ملف الـ PDF (جاهز للتعبئة اليدوية بالقلم)", value=False)
+
+            def build_full_gradebook_html(df_data, c_row, hs_name, tch_name, term_label, is_blank=False):
                 total_st = len(df_data)
-                
-                # إنشاء سطور الجدول
-                def make_table_rows(subset_df, start_num):
-                    rows_code = ""
-                    for i, (_, r) in enumerate(subset_df.iterrows(), start=start_num):
-                        cont_m = r["المراقبة المستمرة (/20)"]
-                        t1_m = f"{r['الفرض 1 (/20)']:.2f}" if pd.notna(r["الفرض 1 (/20)"]) else ""
-                        t2_m = f"{r['الفرض 2 (/20)']:.2f}" if pd.notna(r["الفرض 2 (/20)"]) else ""
-                        tavg_m = f"{r['معدل الفروض (/20)']:.2f}" if pd.notna(r["معدل الفروض (/20)"]) else ""
-                        ex_m = f"{r['الاختبار (/20)']:.2f}" if pd.notna(r["الاختبار (/20)"]) else ""
-                        avg_m = f"{r['المعدل (/20)']:.2f}" if pd.notna(r["المعدل (/20)"]) else ""
-                        rem_m = r["ملاحظات نوعية"] if pd.notna(r["ملاحظات نوعية"]) else ""
 
-                        rows_code += f"""
-                        <tr>
-                            <td class="c-center bold">{i:02d}</td>
-                            <td class="c-right bold pr-2">{r['الاسم و اللقب']}</td>
-                            <td class="c-center">{r['السلوك (/3)']:.1f}</td>
-                            <td class="c-center">{r['الغيابات (/3)']:.1f}</td>
-                            <td class="c-center">{r['الأدوات (/3)']:.1f}</td>
-                            <td class="c-center">{r['الكراريس (/3)']:.1f}</td>
-                            <td class="c-center">{r['المشاركة (/3)']:.1f}</td>
-                            <td class="c-center">{r['المهمات والواجبات (/5)']:.1f}</td>
-                            <td class="c-center bold bg-green">{cont_m:.2f}</td>
-                            <td class="c-center">{t1_m}</td>
-                            <td class="c-center">{t2_m}</td>
-                            <td class="c-center bold bg-yellow">{tavg_m}</td>
-                            <td class="c-center bold bg-pink">{ex_m}</td>
-                            <td class="c-center bold bg-blue">{avg_m}</td>
-                            <td class="c-right pr-2 font-sm">{rem_m}</td>
-                        </tr>
-                        """
-                    return rows_code
+                # توليد صفوف التلاميذ
+                rows_code = ""
+                for i, (_, r) in enumerate(df_data.iterrows(), start=1):
+                    def cell_val(col_name, dec=1):
+                        if is_blank:
+                            return ""
+                        val = r.get(col_name)
+                        if pd.isna(val) or val is None or str(val).strip() == "":
+                            return ""
+                        try:
+                            return f"{float(val):.{dec}f}"
+                        except:
+                            return str(val)
 
-                # تقسيم التلاميذ إلى صفحتين (27 تلميذ في الصفحة الأولى، والباقي في الصفحة الثانية)
-                df_page2 = df_data.iloc[:27]
-                df_page3 = df_data.iloc[27:]
+                    beh_m = cell_val("السلوك (/3)", 1)
+                    att_m = cell_val("الغيابات (/3)", 1)
+                    tool_m = cell_val("الأدوات (/3)", 1)
+                    book_m = cell_val("الكراريس (/3)", 1)
+                    part_m = cell_val("المشاركة (/3)", 1)
+                    hw_m = cell_val("المهمات والواجبات (/5)", 1)
+                    cont_m = cell_val("المراقبة المستمرة (/20)", 2)
 
-                table_p2_html = make_table_rows(df_page2, 1)
-                table_p3_html = make_table_rows(df_page3, 28) if len(df_page3) > 0 else ""
+                    t1_m = cell_val("الفرض 1 (/20)", 2)
+                    t2_m = cell_val("الفرض 2 (/20)", 2)
+                    tavg_m = cell_val("معدل الفروض (/20)", 2)
+                    ex_m = cell_val("الاختبار (/20)", 2)
+                    avg_m = cell_val("المعدل (/20)", 2)
+                    rem_m = "" if is_blank else (str(r.get("ملاحظات نوعية", "")) if pd.notna(r.get("ملاحظات نوعية")) else "")
+
+                    rows_code += f"""
+                    <tr>
+                        <td class="c-center bold">{i:02d}</td>
+                        <td class="c-right bold pr-2">{r['الاسم و اللقب']}</td>
+                        <td class="c-center">{beh_m}</td>
+                        <td class="c-center">{att_m}</td>
+                        <td class="c-center">{tool_m}</td>
+                        <td class="c-center">{book_m}</td>
+                        <td class="c-center">{part_m}</td>
+                        <td class="c-center">{hw_m}</td>
+                        <td class="c-center bold bg-green">{cont_m}</td>
+                        <td class="c-center">{t1_m}</td>
+                        <td class="c-center">{t2_m}</td>
+                        <td class="c-center bold bg-yellow">{tavg_m}</td>
+                        <td class="c-center bold bg-pink">{ex_m}</td>
+                        <td class="c-center bold bg-blue">{avg_m}</td>
+                        <td class="c-right pr-2 font-sm">{rem_m}</td>
+                    </tr>
+                    """
 
                 full_html = f"""
                 <style>
                     @page {{
                         size: A4 portrait;
-                        margin: 8mm;
+                        margin: 6mm 5mm 6mm 5mm;
                     }}
-                    .page-break {{
+                    body {{
+                        font-family: 'Cairo', Arial, sans-serif !important;
+                        direction: rtl !important;
+                        margin: 0;
+                        padding: 0;
+                    }}
+                    .page-cover {{
                         page-break-after: always;
-                    }}
-                    .cover-container {{
-                        border: 5px double #b45309;
-                        border-radius: 12px;
-                        padding: 30px;
-                        height: 94vh;
+                        height: 96vh;
                         display: flex;
                         flex-direction: column;
                         justify-content: space-between;
                         text-align: center;
-                        background: radial-gradient(circle, #ffffff 70%, #fef3c7 100%);
+                        border: 4px double #b45309;
+                        border-radius: 12px;
+                        padding: 25px;
                         box-sizing: border-box;
+                        background: radial-gradient(circle, #ffffff 70%, #fef3c7 100%);
                     }}
                     .title-calligraphy {{
-                        font-size: 3.5em;
+                        font-size: 3.2em;
                         font-weight: 900;
                         color: #1e3a8a;
-                        text-shadow: 2px 2px 4px rgba(0,0,0,0.15);
-                        margin: 60px 0;
+                        margin: 40px 0 10px 0;
                         letter-spacing: 2px;
                     }}
-                    .header-table, .grade-table {{
+                    .header-table {{
                         width: 100%;
                         border-collapse: collapse;
-                        font-family: 'Cairo', Arial, sans-serif;
+                        margin-bottom: 4px;
                     }}
                     .header-box {{
                         border: 1px solid #000;
-                        padding: 4px 8px;
+                        padding: 3px 6px;
                         font-weight: bold;
-                        font-size: 0.9em;
+                        font-size: 0.8em;
                     }}
-                    .grade-table th, .grade-table td {{
+                    table.grade-table {{
+                        width: 100%;
+                        border-collapse: collapse;
+                        page-break-inside: auto;
+                    }}
+                    table.grade-table thead {{
+                        display: table-header-group;
+                    }}
+                    table.grade-table tr {{
+                        page-break-inside: avoid;
+                        page-break-after: auto;
+                    }}
+                    /* خلايا التلاميذ فقط بارتفاع مناسب */
+                    table.grade-table td {{
                         border: 1px solid #000;
-                        padding: 3px 2px;
-                        font-size: 0.78em;
+                        padding: 2px 1px;
+                        font-size: 0.72em;
+                        height: 19px;
                     }}
-                    .grade-table th {{
+                    /* عناوين الأعمدة العادية */
+                    table.grade-table th {{
+                        border: 1px solid #000;
                         background-color: #f1f5f9;
                         text-align: center;
+                        vertical-align: middle;
+                        font-size: 0.72em;
+                        padding: 2px;
                     }}
-                    .rotate-header {{
+                    /* ضبط ارتفاع خلايا العناوين المائلة بدقة */
+                    .th-rot {{
+                        height: 70px !important;
+                        vertical-align: bottom !important;
+                        padding: 0 1px 4px 1px !important;
+                    }}
+                    /* الحاوية التي تدير النص وتمنع خروجه وتداخله */
+                    .rot-text {{
                         writing-mode: vertical-rl;
                         transform: rotate(180deg);
                         white-space: nowrap;
-                        padding: 6px 2px !important;
+                        display: inline-block;
+                        margin: 0 auto;
+                        font-size: 0.95em;
+                        line-height: 1;
+                        font-weight: 700;
                     }}
                     .bg-green {{ background-color: #bbf7d0 !important; }}
                     .bg-yellow {{ background-color: #fef08a !important; }}
@@ -4970,56 +5035,60 @@ elif menu == M_GRADEBOOK:
                     .bg-blue {{ background-color: #c7d2fe !important; }}
                     .c-center {{ text-align: center; }}
                     .c-right {{ text-align: right; }}
-                    .pr-2 {{ padding-right: 5px !important; }}
+                    .pr-2 {{ padding-right: 4px !important; }}
                     .bold {{ font-weight: bold; }}
-                    .font-sm {{ font-size: 0.7em !important; }}
+                    .font-sm {{ font-size: 0.65em !important; }}
+                    
+                    .footer-block {{
+                        page-break-inside: avoid;
+                        margin-top: 10px;
+                    }}
                 </style>
 
-                <!-- ================= صفحة 1 : الغلاف المزخرف ================= -->
-                <div class="cover-container page-break">
+                <!-- ================= صفحة 1 : الغلاف ================= -->
+                <div class="page-cover">
                     <div>
-                        <h2 style="margin: 0; font-size: 1.4em;">الجمهورية الجزائرية الديمقراطية الشعبية</h2>
-                        <h3 style="margin: 6px 0; font-size: 1.2em;">وزارة التربية الوطنية</h3>
+                        <h2 style="margin: 0; font-size: 1.3em;">الجمهورية الجزائرية الديمقراطية الشعبية</h2>
+                        <h3 style="margin: 5px 0; font-size: 1.15em;">وزارة التربية الوطنية</h3>
                         <h4 style="margin: 4px 0; font-weight: normal;">مديرية التربية لولاية وهران — مقاطعة وهران 03</h4>
-                        <p style="margin: 15px 0 0 0; font-size: 1.1em; font-weight: bold;">ثانوية: {hs_name}</p>
+                        <p style="margin: 15px 0 0 0; font-size: 1.05em; font-weight: bold;">ثانوية: {hs_name}</p>
                     </div>
 
                     <div>
                         <div class="title-calligraphy">
                             دفتر التقويم البيداغوجي
                         </div>
-                        <h3 style="color: #047857; margin-top: -30px; font-size: 1.5em; font-weight: 800;">
+                        <h3 style="color: #047857; margin-top: 0; font-size: 1.4em; font-weight: 800;">
                             لمادة الرياضيات — مرحلة التعليم الثانوي
                         </h3>
                     </div>
 
-                    <div style="text-align: center; font-size: 1.15em; font-weight: bold;">
-                        <p style="margin: 6px 0;">الأستاذ(ة): <span style="color:#1e3a8a;">{tch_name}</span></p>
-                        <p style="margin: 6px 0;">القسم / الفوج: <span style="color:#047857;">{c_row['level']} ({c_row['class_name']})</span></p>
-                        <p style="margin: 15px 0 0 0; font-size: 1.1em;">السنة الدراسية: {c_row['school_year']}</p>
+                    <div style="text-align: center; font-size: 1.1em; font-weight: bold;">
+                        <p style="margin: 5px 0;">الأستاذ(ة): <span style="color:#1e3a8a;">{tch_name}</span></p>
+                        <p style="margin: 5px 0;">القسم / الفوج: <span style="color:#047857;">{c_row['level']} ({c_row['class_name']})</span></p>
+                        <p style="margin: 12px 0 0 0; font-size: 1.0em;">السنة الدراسية: {c_row['school_year']}</p>
                     </div>
                 </div>
 
-                <!-- ================= صفحة 2 : جدول التقويم (القسم الأول 1 - 27) ================= -->
-                <div class="page-break" style="margin-top: 10px;">
-                    <!-- الترويسة العلوية الأولى -->
-                    <table class="header-table" style="margin-bottom: 6px; font-size: 0.85em;">
+                <!-- ================= صفحات رصد النقاط ================= -->
+                <div>
+                    <!-- ترويسة المؤسسة والفصل -->
+                    <table class="header-table" style="font-size: 0.8em;">
                         <tr>
                             <td style="text-align: right; width: 33%;"><b>ثانوية:</b> {hs_name}</td>
-                            <td style="text-align: center; width: 34%; font-size: 1.05em; font-weight: 900; color: #1e3a8a;">
+                            <td style="text-align: center; width: 34%; font-size: 1.1em; font-weight: 900; color: #1e3a8a;">
                                 نتائج التقويم المستمر لـ {term_label}
                             </td>
                             <td style="text-align: left; width: 33%;"><b>السنة الدراسية:</b> {c_row['school_year']}</td>
                         </tr>
                         <tr>
                             <td style="text-align: right;"><b>الأستاذ(ة):</b> {tch_name}</td>
-                            <td style="text-align: center;"><b>المــادة:</b> <span style="background:#e0f2fe; padding:2px 10px; border-radius:10px; font-weight:bold;">رياضيات</span></td>
+                            <td style="text-align: center;"><b>المــادة:</b> <span style="background:#e0f2fe; padding:1px 8px; border-radius:6px; font-weight:bold;">رياضيات</span></td>
                             <td style="text-align: left;"><b>القسم:</b> {c_row['level']} ({c_row['class_name']})</td>
                         </tr>
                     </table>
 
-                    <!-- الترويسة الشريطية الملونة -->
-                    <table class="header-table" style="margin-bottom: 8px; font-size: 0.82em; text-align: center;">
+                    <table class="header-table" style="text-align: center; margin-bottom: 5px;">
                         <tr style="background-color: #f8fafc;">
                             <td class="header-box" style="background:#fef3c7;"><b>القسم:</b> {c_row['level']}</td>
                             <td class="header-box"><b>الفوج:</b> {c_row['class_name']}</td>
@@ -5028,30 +5097,33 @@ elif menu == M_GRADEBOOK:
                         </tr>
                     </table>
 
-                    <!-- جدول الرصد والتقويم -->
+                    <!-- جدول التنقيط المضبوط بدقة هندسية -->
                     <table class="grade-table">
                         <thead>
+                            <!-- السطر الأول من الترويسة -->
                             <tr>
                                 <th rowspan="3" style="width: 3%;">الرقم</th>
-                                <th rowspan="3" style="width: 20%;">الاسم و اللقب</th>
-                                <th colspan="6" style="background:#e2e8f0;">المؤشــرات (20 ن)</th>
-                                <th rowspan="3" class="rotate-header bg-green" style="width: 5%;">المراقبة المستمرة</th>
-                                <th rowspan="3" class="rotate-header" style="width: 5%;">الفرض الأول</th>
-                                <th rowspan="3" class="rotate-header" style="width: 5%;">الفرض الثاني</th>
-                                <th rowspan="3" class="rotate-header bg-yellow" style="width: 6%;">معدل الفروض</th>
-                                <th rowspan="3" class="rotate-header bg-pink" style="width: 6%;">الاختبار</th>
-                                <th rowspan="3" class="rotate-header bg-blue" style="width: 6%;">المعـدل</th>
+                                <th rowspan="3" style="width: 22%;">الاسم و اللقب</th>
+                                <th colspan="6" style="background:#e2e8f0; height: 20px;">المؤشــرات (20 ن)</th>
+                                <th rowspan="3" class="th-rot bg-green" style="width: 5%;"><div class="rot-text">المراقبة المستمرة</div></th>
+                                <th rowspan="3" class="th-rot" style="width: 4.5%;"><div class="rot-text">الفرض الأول</div></th>
+                                <th rowspan="3" class="th-rot" style="width: 4.5%;"><div class="rot-text">الفرض الثاني</div></th>
+                                <th rowspan="3" class="th-rot bg-yellow" style="width: 5.5%;"><div class="rot-text">معدل الفروض</div></th>
+                                <th rowspan="3" class="th-rot bg-pink" style="width: 5.5%;"><div class="rot-text">الاختبار</div></th>
+                                <th rowspan="3" class="th-rot bg-blue" style="width: 6%;"><div class="rot-text">المعـدل</div></th>
                                 <th rowspan="3" style="width: 14%;">ملاحظـــات نوعية</th>
                             </tr>
-                            <tr>
-                                <th class="rotate-header">السلــوك</th>
-                                <th class="rotate-header">الغيابات والتأخرات</th>
-                                <th class="rotate-header">إحضار الأدوات</th>
-                                <th class="rotate-header">تنظيم الكراريس</th>
-                                <th class="rotate-header">المشاركـة</th>
-                                <th class="rotate-header">إنجاز المهمات والواجبات</th>
+                            <!-- السطر الثاني: أسماء المؤشرات المائلة داخل ارتفاع 70px مضمون -->
+                            <tr style="height: 70px;">
+                                <th class="th-rot"><div class="rot-text">السلــوك</div></th>
+                                <th class="th-rot"><div class="rot-text">الغياب والتأخر</div></th>
+                                <th class="th-rot"><div class="rot-text">إحضار الأدوات</div></th>
+                                <th class="th-rot"><div class="rot-text">تنظيم الكراس</div></th>
+                                <th class="th-rot"><div class="rot-text">المشاركـة</div></th>
+                                <th class="th-rot"><div class="rot-text">المهمات والواجبات</div></th>
                             </tr>
-                            <tr style="font-weight:bold; background:#e2e8f0;">
+                            <!-- السطر الثالث: سلم التنقيط (3، 3، 3، 3، 3، 5) -->
+                            <tr style="font-weight:bold; background:#e2e8f0; height: 18px;">
                                 <th>3</th>
                                 <th>3</th>
                                 <th>3</th>
@@ -5061,64 +5133,35 @@ elif menu == M_GRADEBOOK:
                             </tr>
                         </thead>
                         <tbody>
-                            {table_p2_html}
-                        </tbody>
-                    </table>
-                </div>
-
-                <!-- ================= صفحة 3 : تكملة الجدول (من 28 فما فوق) + تذييل المنشور الوزاري ================= -->
-                <div>
-                    <!-- جدول الرصد والتقويم التكملة -->
-                    <table class="grade-table" style="margin-top: 15px;">
-                        <thead>
-                            <tr style="background:#f1f5f9;">
-                                <th style="width: 3%;">الرقم</th>
-                                <th style="width: 20%;">الاسم و اللقب</th>
-                                <th>السلوك (3)</th>
-                                <th>الغياب (3)</th>
-                                <th>الأدوات (3)</th>
-                                <th>الكراريس (3)</th>
-                                <th>المشاركة (3)</th>
-                                <th>المهمات (5)</th>
-                                <th class="bg-green" style="width: 5%;">المراقبة</th>
-                                <th style="width: 5%;">فرض 1</th>
-                                <th style="width: 5%;">فرض 2</th>
-                                <th class="bg-yellow" style="width: 6%;">معدل الفروض</th>
-                                <th class="bg-pink" style="width: 6%;">الاختبار</th>
-                                <th class="bg-blue" style="width: 6%;">المعـدل</th>
-                                <th style="width: 14%;">ملاحظـــات نوعية</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {table_p3_html if table_p3_html else "<tr><td colspan='15' style='text-align:center; padding:20px;'>تم استيفاء جميع تلاميذ الفوج في الصفحة السابقة.</td></tr>"}
+                            {rows_code}
                         </tbody>
                     </table>
 
-                    <!-- التذييل الرسمي للمنشور الوزاري 1613 كما في الصورة تماماً -->
-                    <div style="margin-top: 25px; border-top: 1px dashed #64748b; padding-top: 10px; font-size: 0.78em; color: #334155; line-height: 1.6;">
-                        <b>ملاحظة رسمية:</b> صُمم هذا النموذج وفقاً لما جاء في مراسلة الأمين العام لوزارة التربية الوطنية بتاريخ <b>2021/10/17</b> تحت رقم <b>1613 / و.ت.و / أ.ع</b> المتعلق بترتيبات التقويم البيداغوجي للسنة الدراسية 2021/2022.<br>
-                        * <b>المهمات المسندة:</b> تشمل الواجبات المنزلية، البحوث، المشاريع الفردية والجماعية، ... إلخ.
-                    </div>
+                    <!-- التذييل والتوقيعات -->
+                    <div class="footer-block">
+                        <div style="border-top: 1px dashed #64748b; padding-top: 5px; font-size: 0.72em; color: #334155; line-height: 1.5;">
+                            <b>ملاحظة رسمية:</b> صُمم هذا النموذج وفقاً لما جاء في مراسلة الأمين العام لوزارة التربية الوطنية بتاريخ <b>2021/10/17</b> تحت رقم <b>1613 / و.ت.و / أ.ع</b> المتعلق بترتيبات التقويم البيداغوجي.<br>
+                            * <b>المهمات المسندة:</b> تشمل الواجبات المنزلية، البحوث، المشاريع الفردية والجماعية، ... إلخ.
+                        </div>
 
-                    <div style="display: flex; justify-content: space-between; margin-top: 35px; font-weight: bold; font-size: 0.85em;">
-                        <span>توقيع الأستاذ(ة): ...................................</span>
-                        <span>تأشيرة السيد(ة) مدير(ة) الثانوية: ...................................</span>
-                        <span>تأشيرة السيد مفتش التربية الوطنية: ...................................</span>
+                        <div style="display: flex; justify-content: space-between; margin-top: 20px; font-weight: bold; font-size: 0.8em;">
+                            <span>توقيع الأستاذ(ة): ...................................</span>
+                            <span>تأشيرة السيد(ة) مدير(ة) الثانوية: ...................................</span>
+                            <span>تأشيرة السيد مفتش التربية الوطنية: ...................................</span>
+                        </div>
                     </div>
                 </div>
                 """
                 return full_html
 
-            # أزرار التحميل
             c_btn1, c_btn2 = st.columns(2)
-            
             with c_btn1:
-                # توليد PDF
-                full_html_doc = build_full_gradebook_html(edited_df, c_info, high_school_name, teacher_name, sel_term)
+                # توليد PDF مع تمرير حالة التفريغ
+                full_html_doc = build_full_gradebook_html(edited_df, c_info, high_school_name, teacher_name, sel_term, is_blank=blank_mode)
                 pdf_bytes, mime_type = convert_html_to_pdf(full_html_doc)
                 ext = "pdf" if mime_type == "application/pdf" else "html"
                 st.download_button(
-                    label="📑 تحميل الدفتر كاملاً كملف PDF رسمي (غلاف مزخرف + شبكة المنشور 1613)",
+                    label="📑 تحميل الدفتر كملف PDF رسمي",
                     data=pdf_bytes,
                     file_name=f"دفتر_التقويم_البيداغوجي_{sel_term}_{c_info['class_name']}.{ext}",
                     mime=mime_type,
@@ -5130,23 +5173,28 @@ elif menu == M_GRADEBOOK:
                 # تصدير كملف إكسل
                 out_excel = io.BytesIO()
                 with pd.ExcelWriter(out_excel, engine='openpyxl') as writer:
-                    edited_df.drop(columns=["student_id"]).to_excel(writer, index=False, sheet_name=sel_term)
+                    export_df = edited_df.drop(columns=["student_id"])
+                    if blank_mode:
+                        # تفريغ خانات الإكسل إذا تم اختيار وضع التفريغ
+                        for col in export_df.columns:
+                            if col != "الاسم و اللقب":
+                                export_df[col] = ""
+                    export_df.to_excel(writer, index=False, sheet_name=sel_term)
                     ws = writer.sheets[sel_term]
                     ws.views.sheetView[0].rightToLeft = True
                 
                 st.download_button(
-                    label="📥 تحميل جدول التقويم الفصلي كملف Excel",
+                    label="📥 تحميل جدول التقويم كملف Excel",
                     data=out_excel.getvalue(),
                     file_name=f"تقويم_مستمر_{sel_term}_{c_info['class_name']}.xlsx",
                     mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                     use_container_width=True
                 )
 
-            # معاينة مصغرة داخل المتصفح
             st.write("---")
             st.markdown("##### 👁️ معاينة شكل الدفتر في المتصفح:")
             render_clean_html(full_html_doc)
-            # ==============================================================================
+
 # 14. فضاء المنسق والتقرير الرسمي للمفتشية (المذكرة التوجيهية 08/2026)
 # ==============================================================================
 # ==============================================================================
@@ -5359,7 +5407,7 @@ elif "حصيلة" in menu:
             file_name="حصيلة_التقويم_التشخيصي_أقسام_الأستاذ.xlsx",
             mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             type="primary",
-            use_container_width=True
+           width="stretch"
         )
 # ==============================================================================
 # 15. محطة منسق المادة: الأتمتة الشاملة للتقرير الولائي (المذكرة 08/2026)
@@ -5380,30 +5428,27 @@ elif "حصيلة" in menu:
 # 15. محطة منسق المادة: إدارة إكسل الرقمنة الوزاري والمتابعة الفصلية للمفتش
 # ==============================================================================
 # ==============================================================================
-# 15. محطة منسق المادة: تقرير التقويم التشخيصي (المذكرة 08) + المتابعة الفصلية
+# 15. محطة منسق المادة: المنصة المتكاملة (مذكرة 08 + الفصول + 25/11 + الندوات الداخلية)
 # ==============================================================================
 elif menu == M_COORDINATOR or "المنسق" in menu:
-    from datetime import date
-    import io, json, math, re, urllib.parse, requests
+    from datetime import date, datetime, timedelta, timezone
+    import io, json, math, re, urllib.parse, requests, base64, uuid
     import pandas as pd
     import streamlit as st
+    from openpyxl import Workbook
+    from openpyxl.styles import PatternFill, Font, Alignment, Border, Side
 
-    # -------------------------------------------------------------------------
-    # ⚙️ مصفوفة رتب وصفات أساتذة مادة الرياضيات الرسمية
-    # -------------------------------------------------------------------------
+    FIREBASE_BASE_URL = "https://oran03-maths-default-rtdb.firebaseio.com"
+    FIREBASE_REPORTS_URL = f"{FIREBASE_BASE_URL}/reports"
+    FIREBASE_EXAMS_URL = f"{FIREBASE_BASE_URL}/exam_submissions"
+    FIREBASE_SEMINARS_URL = f"{FIREBASE_BASE_URL}/internal_seminars"
+    ANNOUNCEMENT_URL = f"{FIREBASE_BASE_URL}/announcements.json"
+
     TEACHER_RANKS_MAP = {
-        "أستاذ تعليم ثانوي": 13,
-        "متربص": 13,
-        "متعاقد": 13,
-        "مستخلف": 13,
-        "أستاذ قسم أول": 14,
-        "أستاذ قسم ثان": 16,
-        "أستاذ مميز": 17,
+        "أستاذ تعليم ثانوي": 13, "متربص": 13, "متعاقد": 13, "مستخلف": 13,
+        "أستاذ قسم أول": 14, "أستاذ قسم ثان": 16, "أستاذ مميز": 17,
     }
 
-    # -------------------------------------------------------------------------
-    # 🏫 القائمة الرسمية لثانويات المقاطعة 03
-    # -------------------------------------------------------------------------
     ORAN_OFFICIAL_NAMES = [
         "واعر عبد القادر", "الشهيد بن نابي سليمان", "المجاهد غوبريني مصطفى", "زرقاني لحسن",
         "الرائد فراج", "قايد أحمد", "حمري عبد القادر", "جفال ميلود", "مصطفى لشرف",
@@ -5413,7 +5458,12 @@ elif menu == M_COORDINATOR or "المنسق" in menu:
         "زعيتر جمال الدين", "عمران بن عودة", "النجاح سكول", "المنزه الخاصة", "اقرأ الخاصة"
     ]
 
-    # تهيئة حالات الجلسة (Session State)
+    OFFICIAL_STREAMS = [
+        "1ج م ع ت", "1ج م أ",
+        "2رياضي", "2 هندسة", "2ع ت", "2ت ا", "2 آداب وفلسفة", "2 لغات أجنبية",
+        "3رياضي", "3 هندسة", "3 ع ت", "3 ت ا", "3 آداب وفلسفة", "3 لغات أجنبية"
+    ]
+
     if "coord_auth" not in st.session_state:
         st.session_state.coord_auth = False
     if "current_school" not in st.session_state:
@@ -5421,19 +5471,28 @@ elif menu == M_COORDINATOR or "المنسق" in menu:
     if "coord_full_name" not in st.session_state:
         st.session_state.coord_full_name = "الأستاذ(ة): ديداوي سومية"
 
-    # جلب كلمة المرور المعتمدة
-    conn = get_connection()
-    try:
-        conn.execute("CREATE TABLE IF NOT EXISTS system_config (key TEXT PRIMARY KEY, val TEXT)")
-        pwd_row = conn.execute("SELECT val FROM system_config WHERE key = 'coord_password'").fetchone()
-        if not pwd_row:
-            conn.execute("INSERT INTO system_config (key, val) VALUES ('coord_password', 'coord03')")
+    def db_get_cfg(key, default=None):
+        conn = get_connection()
+        try:
+            conn.execute("CREATE TABLE IF NOT EXISTS system_config (key TEXT PRIMARY KEY, val TEXT)")
+            row = conn.execute("SELECT val FROM system_config WHERE key = ?", (key,)).fetchone()
+            return row["val"] if row and row["val"] is not None else default
+        finally:
+            conn.close()
+
+    def db_set_cfg(key, val):
+        conn = get_connection()
+        try:
+            conn.execute("CREATE TABLE IF NOT EXISTS system_config (key TEXT PRIMARY KEY, val TEXT)")
+            conn.execute("INSERT OR REPLACE INTO system_config (key, val) VALUES (?, ?)", (key, val))
             conn.commit()
-            current_coord_password = "coord03"
-        else:
-            current_coord_password = pwd_row["val"]
-    finally:
-        conn.close()
+        finally:
+            conn.close()
+
+    current_coord_password = db_get_cfg("coord_password")
+    if not current_coord_password:
+        db_set_cfg("coord_password", "coord03")
+        current_coord_password = "coord03"
 
     # =========================================================================
     # 🔐 بوابة الدخول الذكية
@@ -5448,35 +5507,19 @@ elif menu == M_COORDINATOR or "المنسق" in menu:
         </div>
         """, unsafe_allow_html=True)
 
-        col_sp1, col_box, col_sp2 = st.columns([1, 2.2, 1])
+        _, col_box, _ = st.columns([1, 2.2, 1])
         with col_box:
             with st.container(border=True):
                 st.markdown("<div style='text-align:center;font-size:2.5em;margin-bottom:5px;'>🔒</div>", unsafe_allow_html=True)
                 st.markdown("<h4 style='text-align:center;color:#1e3a8a;margin-top:0;'>تسجيل دخول منسق المؤسسة</h4>", unsafe_allow_html=True)
-                
-                selected_school_pre = st.selectbox(
-                    "1. اختر الثانوية التي تنتمي إليها:",
-                    ORAN_OFFICIAL_NAMES,
-                    key="pre_login_school_select"
-                )
-
-                coord_name_pre = st.text_input(
-                    "2. اسم ولقب الأستاذ(ة) المنسق(ة):",
-                    value=st.session_state.coord_full_name,
-                    key="pre_login_coord_name"
-                )
-
-                input_pwd = st.text_input(
-                    "3. كلمة المرور المعتمدة:",
-                    type="password",
-                    placeholder="اكتب كلمة المرور هنا...",
-                    key="coord_login_pwd"
-                )
+                selected_school_pre = st.selectbox("1. اختر الثانوية التي تنتمي إليها:", ORAN_OFFICIAL_NAMES, key="pre_login_school_select")
+                coord_name_pre = st.text_input("2. اسم ولقب الأستاذ(ة) المنسق(ة):", value=st.session_state.coord_full_name, key="pre_login_coord_name")
+                input_pwd = st.text_input("3. كلمة المرور المعتمدة:", type="password", placeholder="اكتب كلمة المرور هنا...", key="coord_login_pwd")
 
                 st.write("")
                 c_btn_in, c_btn_hint = st.columns([2.5, 1])
                 with c_btn_in:
-                    if st.button("🔓 تأكيد الدخول وتثبيت المؤسسة", type="primary", use_container_width=True, key="btn_unlock_coord_pre"):
+                    if st.button("🔓 تأكيد الدخول وتثبيت المؤسسة", type="primary", width="stretch", key="btn_unlock_coord_pre"):
                         if input_pwd.strip() == current_coord_password:
                             st.session_state.coord_auth = True
                             st.session_state.current_school = selected_school_pre
@@ -5485,81 +5528,71 @@ elif menu == M_COORDINATOR or "المنسق" in menu:
                             st.rerun()
                         else:
                             st.error("❌ كلمة المرور غير صحيحة! يرجى التأكد وإعادة المحاولة.")
-                
                 with c_btn_hint:
-                    if st.button("💡 تلميح", use_container_width=True):
+                    if st.button("💡 تلميح", width="stretch"):
                         st.info("الرمز الأولي المعتمد: coord03")
-
         st.stop()
 
     # =========================================================================
-    # 🔓 شريط الهوية المثبت بعد تسجيل الدخول
+    # 🛠️ دوال مساعدة موحدة (بدون تكرار)
     # =========================================================================
-    col_badge, col_exit = st.columns([4, 1.2])
-    with col_badge:
-        st.markdown(f"""
-        <div style="background: rgba(34, 197, 94, 0.12); border: 1.5px solid #22C55E; border-right: 6px solid #16a34a; border-radius: 8px; padding: 10px 16px; font-weight: bold; color: #15803d; font-size: 0.95em;">
-            🏫 <b>المؤسسة المعتمدة المثبتة:</b> <span style="color:#1e3a8a;">ثانوية {st.session_state.current_school}</span> &nbsp;|&nbsp; 
-            👤 <b>المنسق:</b> {st.session_state.coord_full_name} 🟢
-        </div>
-        """, unsafe_allow_html=True)
-    with col_exit:
-        if st.button("🔒 تسجيل الخروج / تغيير الثانوية", use_container_width=True, key="btn_logout_coord_fixed"):
-            st.session_state.coord_auth = False
-            st.rerun()
-
-    st.write("---")
-    st.header(f"🏛️ فضاء منسق مادة الرياضيات — ثانوية {st.session_state.current_school}")
-
     high_school_c = st.session_state.current_school
     coord_name_c = st.session_state.coord_full_name
     s_year_c = "2026 / 2027"
 
-    OFFICIAL_STREAMS = [
-        "1ج م ع ت", "1ج م أ",
-        "2رياضي", "2 هندسة", "2ع ت", "2ت ا", "2 آداب وفلسفة", "2 لغات أجنبية",
-        "3رياضي", "3 هندسة", "3 ع ت", "3 ت ا", "3 آداب وفلسفة", "3 لغات أجنبية"
-    ]
+    def algeria_now_dt():
+        return datetime.now(timezone.utc) + timedelta(hours=1)
+
+    def get_school_keys(school_name):
+        safe_k = re.sub(r'[.$#\[\]/\\]', '_', school_name.strip())
+        if not safe_k or "..." in safe_k:
+            safe_k = "ثانوية_المؤسسة"
+        return safe_k, urllib.parse.quote(safe_k)
+
+    def sanitize_firebase(data):
+        if isinstance(data, dict):
+            return {re.sub(r'[$#\[\]/.]', '_', str(k)): sanitize_firebase(v) for k, v in data.items()}
+        elif isinstance(data, list):
+            return [sanitize_firebase(v) for v in data]
+        elif isinstance(data, float):
+            return 0.0 if (math.isnan(data) or math.isinf(data)) else float(data)
+        elif hasattr(data, 'item'):
+            val = data.item()
+            return 0.0 if (isinstance(val, float) and (math.isnan(val) or math.isinf(val))) else val
+        return data
+
+    def patch_school_receipt(receipt_key, receipt_obj):
+        _, enc_sk = get_school_keys(high_school_c)
+        now_s = algeria_now_dt().strftime('%d/%m/%Y %H:%M')
+        requests.patch(f"{FIREBASE_REPORTS_URL}/{enc_sk}.json", json=sanitize_firebase({
+            "school_name": high_school_c, "coordinator_name": coord_name_c,
+            "school_year": s_year_c, "last_updated": now_s,
+            "inspector_ack": {"ack": False, "updated_at": now_s}
+        }), timeout=10)
+        requests.put(f"{FIREBASE_REPORTS_URL}/{enc_sk}/receipts_log/{receipt_key}.json",
+                     json=sanitize_firebase({**receipt_obj, "sent_at": now_s}), timeout=10)
 
     def normalize_stream(raw_lvl):
         s = str(raw_lvl).strip().lower()
         s_clean = s.replace("المادة: الرياضيات", "").replace("مادة الرياضيات", "").replace("الرياضيات", "")
-
         if "1" in s or "أولى" in s:
-            if any(w in s for w in ["آداب", "أدب", "1ج م أ", "أ", "آ"]):
-                return "1ج م أ"
-            return "1ج م ع ت"
-
+            return "1ج م أ" if any(w in s for w in ["آداب", "أدب", "1ج م أ", "أ", "آ"]) else "1ج م ع ت"
         elif "2" in s or "ثانية" in s:
-            if any(w in s for w in ["لغات", "ل أ", "ل.أ", "لغ", "لغة"]):
-                return "2 لغات أجنبية"
-            if any(w in s for w in ["آداب", "فلسفة", "أف", "أ.ف"]):
-                return "2 آداب وفلسفة"
-            if any(w in s for w in ["تسيير", "اقتصاد", "ت ا", "ت.ا"]):
-                return "2ت ا"
-            if any(w in s for w in ["هندسة", "تقني", "ت ر", "ت.ر"]):
-                return "2 هندسة"
-            if any(w in s for w in ["علوم تجريبية", "تجريبية", "ع ت", "ع.ت"]):
-                return "2ع ت"
-            if any(w in s_clean for w in ["رياضي", "رياضيات", "2 ر", "2ر"]) or s == "2رياضي":
-                return "2رياضي"
+            if any(w in s for w in ["لغات", "ل أ", "ل.أ", "لغ", "لغة"]): return "2 لغات أجنبية"
+            if any(w in s for w in ["آداب", "فلسفة", "أف", "أ.ف"]): return "2 آداب وفلسفة"
+            if any(w in s for w in ["تسيير", "اقتصاد", "ت ا", "ت.ا"]): return "2ت ا"
+            if any(w in s for w in ["هندسة", "تقني", "ت ر", "ت.ر"]): return "2 هندسة"
+            if any(w in s for w in ["علوم تجريبية", "تجريبية", "ع ت", "ع.ت"]): return "2ع ت"
+            if any(w in s_clean for w in ["رياضي", "رياضيات", "2 ر", "2ر"]) or s == "2رياضي": return "2رياضي"
             return "2ع ت"
-
         elif "3" in s or "ثالثة" in s or "بكالوريا" in s:
-            if any(w in s for w in ["لغات", "ل أ", "ل.أ", "لغ", "لغة"]):
-                return "3 لغات أجنبية"
-            if any(w in s for w in ["آداب", "فلسفة", "أف", "أ.ف"]):
-                return "3 آداب وفلسفة"
-            if any(w in s for w in ["تسيير", "اقتصاد", "ت ا", "ت.ا"]):
-                return "3 ت ا"
-            if any(w in s for w in ["هندسة", "تقني", "ت ر", "ت.ر"]):
-                return "3 هندسة"
-            if any(w in s for w in ["علوم تجريبية", "تجريبية", "ع ت", "ع.ت"]):
-                return "3 ع ت"
-            if any(w in s_clean for w in ["رياضي", "رياضيات", "3 ر", "3ر"]) or s == "3رياضي":
-                return "3رياضي"
+            if any(w in s for w in ["لغات", "ل أ", "ل.أ", "لغ", "لغة"]): return "3 لغات أجنبية"
+            if any(w in s for w in ["آداب", "فلسفة", "أف", "أ.ف"]): return "3 آداب وفلسفة"
+            if any(w in s for w in ["تسيير", "اقتصاد", "ت ا", "ت.ا"]): return "3 ت ا"
+            if any(w in s for w in ["هندسة", "تقني", "ت ر", "ت.ر"]): return "3 هندسة"
+            if any(w in s for w in ["علوم تجريبية", "تجريبية", "ع ت", "ع.ت"]): return "3 ع ت"
+            if any(w in s_clean for w in ["رياضي", "رياضيات", "3 ر", "3ر"]) or s == "3رياضي": return "3رياضي"
             return "3 ع ت"
-
         return "1ج م ع ت"
 
     def clean_num(val, default=0.0):
@@ -5570,107 +5603,118 @@ elif menu == M_COORDINATOR or "المنسق" in menu:
             m = re.search(r"[-+]?\d*\.?\d+", s)
             return float(m.group(0)) if m else default
 
-    # دالة تنظيف آمنة لحذف أي رموز غير مسموحة في السحابة
-    def sanitize_firebase(data):
-        if isinstance(data, dict):
-            clean_dict = {}
-            for k, v in data.items():
-                clean_k = re.sub(r'[$#\[\]/.]', '_', str(k))
-                clean_dict[clean_k] = sanitize_firebase(v)
-            return clean_dict
-        elif isinstance(data, list):
-            return [sanitize_firebase(v) for v in data]
-        elif isinstance(data, float):
-            return 0.0 if (math.isnan(data) or math.isinf(data)) else float(data)
-        elif hasattr(data, 'item'):
-            val = data.item()
-            return 0.0 if (isinstance(val, float) and (math.isnan(val) or math.isinf(val))) else val
-        return data
-
     # =========================================================================
-    # 🗂️ التبويبان الرئيسيان لفضاء المنسق
+    # 🔓 شريط الهوية وحالة الوصول لدى المفتش
     # =========================================================================
-    tab_memo08, tab_terms = st.tabs([
-        "📑 1. تقرير التقويم التشخيصي وبؤر التعثر (المذكرة 08 الأصلية)",
-        "📊 2. المتابعة الفصلية وإكسل الرقمنة الوزاري (الفصل الأول / الثاني / الثالث)"
-    ])
-
-    # -------------------------------------------------------------------------
-    # 📌 التبويب الأول: تقرير التقويم التشخيصي وبؤر التعثر (المذكرة 08)
-    # -------------------------------------------------------------------------
-    # -------------------------------------------------------------------------
-    # 📌 التبويب الأول: تقرير التقويم التشخيصي وبؤر التعثر (المذكرة 08)
-    # -------------------------------------------------------------------------
-    with tab_memo08:
-        ANNOUNCEMENT_URL = "https://oran03-maths-default-rtdb.firebaseio.com/announcements.json"
-        live_deadline = "يوم الإثنين 19 أكتوبر 2026 في تمام الساعة 16:00 مساءً"
-        live_instructions = "عبر السحابة المباشرة أو البريد الإلكتروني: abdessadokalimaths.31@gmail.com أو البريد الداخلي (DEO)."
-
-        try:
-            ann_resp = requests.get(ANNOUNCEMENT_URL, timeout=3)
-            if ann_resp.status_code == 200 and ann_resp.json():
-                ann_data = ann_resp.json()
-                live_deadline = ann_data.get("deadline", live_deadline)
-                live_instructions = ann_data.get("instructions", live_instructions)
-        except Exception:
-            pass
-
+    col_badge, col_exit = st.columns([4, 1.2])
+    with col_badge:
         st.markdown(f"""
-        <div class="art-card" style="border-right-color:#DC2626; background:rgba(220,38,38,0.06); padding:12px 18px; border-radius:8px;">
-            <b style="color:#b91c1c;">📅 آخر أجل رسمي لاستلام التقارير (محدد من المفتشية):</b> <span style="font-weight:900; color:#1e293b;">{live_deadline}</span><br>
-            <b>📬 توجيهات وخيارات الإرسال للمفتش:</b> <span>{live_instructions}</span>
+        <div style="background: rgba(34, 197, 94, 0.12); border: 1.5px solid #22C55E; border-right: 6px solid #16a34a; border-radius: 8px; padding: 10px 16px; font-weight: bold; color: #15803d; font-size: 0.95em;">
+            🏫 <b>المؤسسة المعتمدة:</b> <span style="color:#1e3a8a;">ثانوية {high_school_c}</span> &nbsp;|&nbsp;
+            👤 <b>المنسق:</b> {coord_name_c} 🟢
         </div>
         """, unsafe_allow_html=True)
+    with col_exit:
+        if st.button("🔒 تغيير الثانوية", width="stretch", key="btn_logout_coord_fixed"):
+            st.session_state.coord_auth = False
+            st.rerun()
 
-        # استرجاع أساتذة التشخيص وبيانات المنسق من قاعدة البيانات
+    st.header(f"🏛️ فضاء منسق مادة الرياضيات — ثانوية {high_school_c}")
+
+    live_deadline = "يوم الإثنين 19 أكتوبر 2026 في تمام الساعة 16:00 مساءً"
+    live_instructions = "عبر السحابة المباشرة أو البريد الإلكتروني: abdessadokalimaths.31@gmail.com أو البريد الداخلي (DEO)."
+    cloud_school_status, cloud_sem_status = {}, {}
+    _, enc_sk_now = get_school_keys(high_school_c)
+
+    try:
+        ann_resp = requests.get(ANNOUNCEMENT_URL, timeout=3)
+        if ann_resp.status_code == 200 and ann_resp.json():
+            live_deadline = ann_resp.json().get("deadline", live_deadline)
+            live_instructions = ann_resp.json().get("instructions", live_instructions)
+    except Exception:
+        pass
+    try:
+        r_st = requests.get(f"{FIREBASE_REPORTS_URL}/{enc_sk_now}.json", timeout=4)
+        if r_st.status_code == 200 and isinstance(r_st.json(), dict):
+            cloud_school_status = r_st.json()
+    except Exception:
+        pass
+    try:
+        r_sem = requests.get(f"{FIREBASE_SEMINARS_URL}/{enc_sk_now}.json", timeout=4)
+        if r_sem.status_code == 200 and isinstance(r_sem.json(), dict):
+            cloud_sem_status = r_sem.json()
+    except Exception:
+        pass
+
+    st.markdown(f"""
+    <div class="art-card" style="border-right-color:#DC2626; background:rgba(220,38,38,0.06); padding:10px 16px; border-radius:8px; margin-bottom:10px;">
+        <b style="color:#b91c1c;">📅 آخر أجل رسمي (من المفتشية):</b> <span style="font-weight:900; color:#1e293b;">{live_deadline}</span> &nbsp;|&nbsp;
+        <b>📬 التوجيهات:</b> <span>{live_instructions}</span>
+    </div>
+    """, unsafe_allow_html=True)
+
+    ack_info = cloud_school_status.get("inspector_ack", {}) if isinstance(cloud_school_status.get("inspector_ack"), dict) else {}
+    has_m08_sent = bool(cloud_school_status.get("grand_total") or cloud_school_status.get("sent_at"))
+    has_terms_sent = len(cloud_school_status.get("term_reports", {})) if isinstance(cloud_school_status.get("term_reports"), dict) else 0
+    has_prog_sent = bool(cloud_school_status.get("program_tracking", {}).get("sheets")) if isinstance(cloud_school_status.get("program_tracking"), dict) else False
+    raw_sems_cloud = cloud_sem_status.get("seminars", [])
+    if isinstance(raw_sems_cloud, dict): raw_sems_cloud = list(raw_sems_cloud.values())
+    has_sems_sent = len(raw_sems_cloud) if isinstance(raw_sems_cloud, list) else 0
+
+    ack_badge = (
+        f"<span style='background:#dcfce7;color:#15803d;padding:3px 10px;border-radius:12px;font-weight:bold;'>👁️ أكّد المفتش الاستلام ({ack_info.get('at','')})</span>"
+        if ack_info.get("ack") else "<span style='background:#eff6ff;color:#1d4ed8;padding:3px 10px;border-radius:12px;'>📡 متصل بالسحابة</span>"
+    )
+    st.markdown(f"""
+    <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:8px 14px; margin-bottom:12px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; font-size:0.9em;">
+        <div>
+            <b>حالة الإرسالات لدى المفتش:</b> &nbsp;
+            {'🟢 المذكرة 08' if has_m08_sent else '⏳ المذكرة 08'} &nbsp;|&nbsp;
+            {f'🟢 الفصول ({has_terms_sent})' if has_terms_sent else '⏳ الفصول'} &nbsp;|&nbsp;
+            {'🟢 البرنامج (25/11)' if has_prog_sent else '⏳ البرنامج (25/11)'} &nbsp;|&nbsp;
+            {f'🟢 الندوات الداخلية ({has_sems_sent})' if has_sems_sent else '⏳ الندوات الداخلية'}
+        </div>
+        <div>{ack_badge}</div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    # =========================================================================
+    # 🧭 شريط التنقل المرئي للأقسام الـ 4 (تظهر كلها دائماً دون اختفاء!)
+    # =========================================================================
+    COORD_SECTIONS = [
+        "📑 1. التشخيص (المذكرة 08)",
+        "📊 2. المتابعة الفصلية والرقمنة",
+        "📚 3. البرنامج والامتحانات (25/11)",
+        "🎓 4. الندوات الداخلية (المؤطر)"
+    ]
+    with st.container(border=True):
+        active_coord_section = st.radio(
+            "📌 اختر المحطة المطلوبة:",
+            COORD_SECTIONS,
+            horizontal=True,
+            key="coord_active_workspace_nav"
+        )
+
+    # =========================================================================
+    # 📌 القسم 1: تقرير التقويم التشخيصي وبؤر التعثر (المذكرة 08)
+    # =========================================================================
+    if active_coord_section == COORD_SECTIONS[0]:
         if "submitted_teachers" not in st.session_state:
-            conn = get_connection()
-            try:
-                saved_t_row = conn.execute("SELECT val FROM system_config WHERE key = 'coord_submitted_teachers'").fetchone()
-                st.session_state["submitted_teachers"] = json.loads(saved_t_row["val"]) if saved_t_row and saved_t_row["val"] else []
-            except Exception:
-                st.session_state["submitted_teachers"] = []
-            finally:
-                conn.close()
-
+            raw_t = db_get_cfg("coord_submitted_teachers")
+            try: st.session_state["submitted_teachers"] = json.loads(raw_t) if raw_t else []
+            except Exception: st.session_state["submitted_teachers"] = []
         if "diag_school_total_profs" not in st.session_state:
-            conn = get_connection()
-            try:
-                saved_tot_diag = conn.execute("SELECT val FROM system_config WHERE key = 'diag_school_total_profs'").fetchone()
-                st.session_state["diag_school_total_profs"] = int(saved_tot_diag["val"]) if saved_tot_diag and str(saved_tot_diag["val"]).isdigit() else max(len(st.session_state["submitted_teachers"]) + 1, 7)
-            except Exception:
-                st.session_state["diag_school_total_profs"] = max(len(st.session_state["submitted_teachers"]) + 1, 7)
-            finally:
-                conn.close()
-
+            raw_tot = db_get_cfg("diag_school_total_profs")
+            st.session_state["diag_school_total_profs"] = int(raw_tot) if raw_tot and str(raw_tot).isdigit() else max(len(st.session_state["submitted_teachers"]) + 1, 7)
         if "coord_status_diag" not in st.session_state:
-            conn = get_connection()
-            try:
-                saved_c_st = conn.execute("SELECT val FROM system_config WHERE key = 'coord_status_diag'").fetchone()
-                st.session_state["coord_status_diag"] = saved_c_st["val"] if saved_c_st and saved_c_st["val"] else "أستاذ قسم أول"
-            except Exception:
-                st.session_state["coord_status_diag"] = "أستاذ قسم أول"
-            finally:
-                conn.close()
+            st.session_state["coord_status_diag"] = db_get_cfg("coord_status_diag", "أستاذ قسم أول")
 
         def save_teachers_to_db():
-            conn_db = get_connection()
-            try:
-                conn_db.execute("INSERT OR REPLACE INTO system_config (key, val) VALUES ('coord_submitted_teachers', ?)", 
-                             (json.dumps(st.session_state["submitted_teachers"], ensure_ascii=False),))
-                conn_db.execute("INSERT OR REPLACE INTO system_config (key, val) VALUES ('diag_school_total_profs', ?)",
-                             (str(st.session_state["diag_school_total_profs"]),))
-                conn_db.execute("INSERT OR REPLACE INTO system_config (key, val) VALUES ('coord_status_diag', ?)",
-                             (str(st.session_state["coord_status_diag"]),))
-                conn_db.commit()
-            finally:
-                conn_db.close()
+            db_set_cfg("coord_submitted_teachers", json.dumps(st.session_state["submitted_teachers"], ensure_ascii=False))
+            db_set_cfg("diag_school_total_profs", str(st.session_state["diag_school_total_profs"]))
+            db_set_cfg("coord_status_diag", str(st.session_state["coord_status_diag"]))
 
-        # =========================================================================
-        # 👤 1. بيانات الأستاذ(ة) المنسق(ة) واحتسابه في الهيئة التدريسية
-        # =========================================================================
         st.markdown("### 👥 تنظيم تسليمات إكسل التشخيص وهيئة تدريس مادة الرياضيات:")
-        
         with st.expander("👤 بطاقة الأستاذ(ة) المنسق(ة) وتثبيت صفته ورتبته في التقرير:", expanded=True):
             col_cm_name, col_cm_st, col_cm_rk = st.columns([2, 1.8, 1.2])
             with col_cm_name:
@@ -5678,8 +5722,7 @@ elif menu == M_COORDINATOR or "المنسق" in menu:
                 include_my_classes = st.checkbox("➕ احتساب الأستاذ المنسق وأقسامه ضمن الأساتذة المنفذين", value=True, key="chk_inc_my_cls_diag")
             with col_cm_st:
                 coord_status_choice = st.selectbox(
-                    "صفة المنسق المهنية:",
-                    list(TEACHER_RANKS_MAP.keys()),
+                    "صفة المنسق المهنية:", list(TEACHER_RANKS_MAP.keys()),
                     index=list(TEACHER_RANKS_MAP.keys()).index(st.session_state["coord_status_diag"]) if st.session_state["coord_status_diag"] in TEACHER_RANKS_MAP else 4,
                     key="sel_coord_status_diag_box"
                 )
@@ -5687,110 +5730,60 @@ elif menu == M_COORDINATOR or "المنسق" in menu:
                     st.session_state["coord_status_diag"] = coord_status_choice
                     save_teachers_to_db()
             with col_cm_rk:
-                coord_rank_val = TEACHER_RANKS_MAP[st.session_state["coord_status_diag"]]
-                st.markdown(f"**الرتبة المقابلة:**")
-                st.markdown(f"<span style='font-size:1.25em; color:#047857; font-weight:bold;'>الصنف {coord_rank_val}</span>", unsafe_allow_html=True)
+                st.markdown("**الرتبة المقابلة:**")
+                st.markdown(f"<span style='font-size:1.25em; color:#047857; font-weight:bold;'>الصنف {TEACHER_RANKS_MAP[st.session_state['coord_status_diag']]}</span>", unsafe_allow_html=True)
 
-        # حساب أقسام وتلاميذ المنسق من قاعدة البيانات
-        coord_tested_count = 0
-        coord_classes_count = 0
+        coord_tested_count, coord_classes_count = 0, 0
         if include_my_classes:
             conn = get_connection()
             try:
                 my_classes = conn.execute("SELECT * FROM classes").fetchall()
                 coord_classes_count = len(my_classes)
                 for mc in my_classes:
-                    diag_res_c = conn.execute("""
-                        SELECT r.total FROM diagnostic_results r 
-                        INNER JOIN students s ON r.student_id = s.id 
-                        WHERE s.class_id = ? AND r.total > 0
-                    """, (mc["id"],)).fetchall()
+                    diag_res_c = conn.execute("SELECT r.total FROM diagnostic_results r INNER JOIN students s ON r.student_id = s.id WHERE s.class_id = ? AND r.total > 0", (mc["id"],)).fetchall()
                     coord_tested_count += len(diag_res_c)
             finally:
                 conn.close()
 
-        # حساب إجمالي الأساتذة المنفذين الحقيقي (ملفات الأساتذة + المنسق)
-        submitted_count = len(st.session_state["submitted_teachers"])
-        diag_executed_count = submitted_count + (1 if include_my_classes else 0)
-
-        # إدخال عدد أساتذة الثانوية الإجمالي وعرض العداد الصحيح
+        diag_executed_count = len(st.session_state["submitted_teachers"]) + (1 if include_my_classes else 0)
         c_diag_tot_col, c_diag_tot_metric = st.columns([1.5, 3])
         with c_diag_tot_col:
-            val_in_tot = st.number_input(
-                "عدد أساتذة مادة الرياضيات بالثانوية (الإجمالي):",
-                min_value=max(1, diag_executed_count), max_value=40,
-                value=max(int(st.session_state["diag_school_total_profs"]), diag_executed_count),
-                step=1,
-                key="inp_diag_tot_profs_memo08"
-            )
+            val_in_tot = st.number_input("عدد أساتذة مادة الرياضيات بالثانوية (الإجمالي):", min_value=max(1, diag_executed_count), max_value=40, value=max(int(st.session_state["diag_school_total_profs"]), diag_executed_count), step=1, key="inp_diag_tot_profs_memo08")
             if val_in_tot != st.session_state["diag_school_total_profs"]:
                 st.session_state["diag_school_total_profs"] = val_in_tot
                 save_teachers_to_db()
-
         with c_diag_tot_metric:
             total_profs_target = st.session_state["diag_school_total_profs"]
             cov_profs_rate = round((diag_executed_count / total_profs_target) * 100, 1) if total_profs_target > 0 else 0.0
-            st.metric(
-                "نسبة مشاركة الأساتذة المنفذين في التشخيص (تشمل المنسق)",
-                f"{diag_executed_count} من أصل {total_profs_target} أستاذ",
-                delta=f"{cov_profs_rate}% نسبة التغطية التنفيذية"
-            )
-
-        tab_by_name, tab_batch_upload = st.tabs([
-            "👤 الطريقة الأولى: كتابة اسم الأستاذ، تحديد الصفة والرتبة ورفع إكساله",
-            "⚡ الطريقة الثانية: الرفع الجماعي السريع لعدة ملفات معاً"
-        ])
+            st.metric("نسبة مشاركة الأساتذة المنفذين (تشمل المنسق)", f"{diag_executed_count} من أصل {total_profs_target} أستاذ", delta=f"{cov_profs_rate}% تغطية")
 
         def parse_teacher_excel_file(excel_file_obj):
             parsed_classes = []
             excel_obj = pd.ExcelFile(excel_file_obj)
-            target_sheet = excel_obj.sheet_names[0]
-            for sn in excel_obj.sheet_names:
-                if "تفصيل" in sn or "حصيلة" in sn: target_sheet = sn; break
-
+            target_sheet = next((sn for sn in excel_obj.sheet_names if "تفصيل" in sn or "حصيلة" in sn), excel_obj.sheet_names[0])
             df_t = excel_obj.parse(target_sheet)
-
             for _, r in df_t.iterrows():
-                lvl_val = None
-                for c_col in ["المستوى والشعبة", "المستوى", "المستوى الدراسي"]:
-                    if c_col in df_t.columns: lvl_val = r[c_col]; break
-
+                lvl_val = next((r[c_col] for c_col in ["المستوى والشعبة", "المستوى", "المستوى الدراسي"] if c_col in df_t.columns), None)
                 if pd.notna(lvl_val) and str(lvl_val).strip():
-                    norm_l = normalize_stream(lvl_val)
-                    c_name = str(r.get("الفوج", "1")).strip()
                     tot_val = int(clean_num(r.get("المسجلون", r.get("التعداد", r.get("التعداد الكلي", 35)))))
                     tst_val = int(clean_num(r.get("الحاضرون", tot_val)))
-                    abs_val = int(clean_num(r.get("الغياب", max(0, tot_val - tst_val))))
-
                     fail_overall = clean_num(r.get("نسبة التعثر العام (<10) %", r.get("نسبة التعثر العام %", 40.0)))
                     pass_rate = round(max(0.0, 100.0 - fail_overall), 2)
-                    passed_count = int(round(tst_val * (pass_rate / 100.0))) if tst_val > 0 else 0
-
-                    avg_val = round(clean_num(r.get("معدل المادة", 8.5 + (pass_rate * 0.05))), 2)
-                    max_val = round(clean_num(r.get("أعلى نقطة", min(20.0, 12.0 + (pass_rate * 0.08)))), 2)
-                    min_val = round(clean_num(r.get("أدنى نقطة", 3.5)), 2)
-
-                    t1_fail = clean_num(r.get("ت1: نسبة التعثر %", r.get("تعثر ت1 %", 45.0)))
-                    t2_fail = clean_num(r.get("ت2: نسبة التعثر %", r.get("تعثر ت2 %", 40.0)))
-                    t3_fail = clean_num(r.get("ت3: نسبة التعثر %", r.get("تعثر ت3 %", 50.0)))
-                    t4_fail = clean_num(r.get("ت4: نسبة التعثر %", r.get("تعثر ت4 %", 55.0)))
-
                     parsed_classes.append({
-                        "raw_level": str(lvl_val),
-                        "normalized_stream": norm_l,
-                        "class_name": c_name,
-                        "total": tot_val,
-                        "tested": tst_val,
-                        "absent": abs_val,
-                        "passed": passed_count,
-                        "pass_rate": pass_rate,
-                        "avg": avg_val,
-                        "max": max_val,
-                        "min": min_val,
-                        "t1_fail": t1_fail, "t2_fail": t2_fail, "t3_fail": t3_fail, "t4_fail": t4_fail
+                        "raw_level": str(lvl_val), "normalized_stream": normalize_stream(lvl_val), "class_name": str(r.get("الفوج", "1")).strip(),
+                        "total": tot_val, "tested": tst_val, "absent": int(clean_num(r.get("الغياب", max(0, tot_val - tst_val)))),
+                        "passed": int(round(tst_val * (pass_rate / 100.0))) if tst_val > 0 else 0, "pass_rate": pass_rate,
+                        "avg": round(clean_num(r.get("معدل المادة", 8.5 + (pass_rate * 0.05))), 2),
+                        "max": round(clean_num(r.get("أعلى نقطة", min(20.0, 12.0 + (pass_rate * 0.08)))), 2),
+                        "min": round(clean_num(r.get("أدنى نقطة", 3.5)), 2),
+                        "t1_fail": clean_num(r.get("ت1: نسبة التعثر %", r.get("تعثر ت1 %", 45.0))),
+                        "t2_fail": clean_num(r.get("ت2: نسبة التعثر %", r.get("تعثر ت2 %", 40.0))),
+                        "t3_fail": clean_num(r.get("ت3: نسبة التعثر %", r.get("تعثر ت3 %", 50.0))),
+                        "t4_fail": clean_num(r.get("ت4: نسبة التعثر %", r.get("تعثر ت4 %", 55.0)))
                     })
             return parsed_classes
 
+        tab_by_name, tab_batch_upload = st.tabs(["👤 إضافة أستاذ فردي", "⚡ الرفع الجماعي السريع"])
         with tab_by_name:
             col_t1, col_t_status_d, col_t2 = st.columns([1.5, 1.3, 2.0])
             with col_t1:
@@ -5798,9 +5791,9 @@ elif menu == M_COORDINATOR or "المنسق" in menu:
             with col_t_status_d:
                 t_status_diag = st.selectbox("الصفة المهنية:", list(TEACHER_RANKS_MAP.keys()), key="diag_t_status")
                 t_rank_diag = TEACHER_RANKS_MAP[t_status_diag]
-                st.caption(f"⭐ **الرتبة المعتمدة:** الصنف ({t_rank_diag})")
+                st.caption(f"⭐ **الرتبة:** الصنف ({t_rank_diag})")
             with col_t2:
-                t_file_input = st.file_uploader("ملف إكسل حصيلة التشخيص للأستاذ:", type=["xlsx", "xls"], key="diag_t_file")
+                t_file_input = st.file_uploader("ملف إكسل حصيلة التشخيص:", type=["xlsx", "xls"], key="diag_t_file")
 
             if st.button("➕ اعتماد حصيلة التشخيص للأستاذ", type="primary", key="btn_add_diag_single_t"):
                 if not t_name_input.strip() or not t_file_input:
@@ -5810,239 +5803,142 @@ elif menu == M_COORDINATOR or "المنسق" in menu:
                         c_res = parse_teacher_excel_file(t_file_input)
                         if c_res:
                             st.session_state["submitted_teachers"].append({
-                                "teacher_name": t_name_input.strip(),
-                                "status": t_status_diag,
-                                "rank": t_rank_diag,
-                                "classes": c_res,
-                                "filename": t_file_input.name
+                                "teacher_name": t_name_input.strip(), "status": t_status_diag, "rank": t_rank_diag,
+                                "classes": c_res, "filename": t_file_input.name
                             })
                             cur_tot = len(st.session_state["submitted_teachers"]) + (1 if include_my_classes else 0)
                             if cur_tot > st.session_state["diag_school_total_profs"]:
                                 st.session_state["diag_school_total_profs"] = cur_tot
                             save_teachers_to_db()
-                            st.success(f"🎉 تم بنجاح اعتماد حصيلة الأستاذ ({t_name_input.strip()}) - صفة: {t_status_diag} (رتبة {t_rank_diag})!")
+                            st.success(f"🎉 تم اعتماد حصيلة الأستاذ ({t_name_input.strip()})!")
                             st.rerun()
                     except Exception as ex:
                         st.error(f"خطأ: {ex}")
 
         with tab_batch_upload:
             batch_files = st.file_uploader("ارفع عدة ملفات إكسل للتشخيص معاً:", type=["xlsx", "xls"], accept_multiple_files=True, key="diag_batch_files")
-            if st.button("🚀 إضافة كل الملفات المرفوعة", key="btn_add_diag_batch"):
-                if batch_files:
-                    added_cnt = 0
-                    for bf in batch_files:
-                        try:
-                            c_res = parse_teacher_excel_file(bf)
-                            if c_res:
-                                t_auto = f"أستاذ(ة) {len(st.session_state['submitted_teachers']) + 1} ({bf.name})"
-                                st.session_state["submitted_teachers"].append({
-                                    "teacher_name": t_auto,
-                                    "status": "أستاذ تعليم ثانوي",
-                                    "rank": 13,
-                                    "classes": c_res,
-                                    "filename": bf.name
-                                })
-                                added_cnt += 1
-                        except Exception: pass
-                    if added_cnt > 0:
-                        cur_tot = len(st.session_state["submitted_teachers"]) + (1 if include_my_classes else 0)
-                        if cur_tot > st.session_state["diag_school_total_profs"]:
-                            st.session_state["diag_school_total_profs"] = cur_tot
-                        save_teachers_to_db()
-                        st.success(f"تمت إضافة {added_cnt} أساتذة!")
-                        st.rerun()
+            if st.button("🚀 إضافة كل الملفات المرفوعة", key="btn_add_diag_batch") and batch_files:
+                added_cnt = 0
+                for bf in batch_files:
+                    try:
+                        c_res = parse_teacher_excel_file(bf)
+                        if c_res:
+                            st.session_state["submitted_teachers"].append({
+                                "teacher_name": f"أستاذ(ة) {len(st.session_state['submitted_teachers']) + 1} ({bf.name})",
+                                "status": "أستاذ تعليم ثانوي", "rank": 13, "classes": c_res, "filename": bf.name
+                            })
+                            added_cnt += 1
+                    except Exception:
+                        pass
+                if added_cnt > 0:
+                    cur_tot = len(st.session_state["submitted_teachers"]) + (1 if include_my_classes else 0)
+                    if cur_tot > st.session_state["diag_school_total_profs"]:
+                        st.session_state["diag_school_total_profs"] = cur_tot
+                    save_teachers_to_db()
+                    st.success(f"تمت إضافة {added_cnt} أساتذة!")
+                    st.rerun()
 
-        # =====================================================================
-        # 📜 بناء البطاقة الإحصائية الكاملة (المنسق رقم 1 + باقي الأساتذة)
-        # =====================================================================
         diag_teachers_stat_rows = []
-        
-        # 1. إدراج المنسق(ة) أولاً وبدقة
         if include_my_classes:
             diag_teachers_stat_rows.append({
-                "الرقم": 1,
-                "اسم ولقب الأستاذ": f"{coord_name_c} (الأستاذ المنسق)",
-                "الصفة": st.session_state["coord_status_diag"],
-                "الرتبة": TEACHER_RANKS_MAP[st.session_state["coord_status_diag"]],
-                "عدد الأفواج المفحوصة": max(1, coord_classes_count),
-                "عدد التلاميذ المفحوصين": coord_tested_count,
-                "حالة التنفيذ": "منفّذ (المنسق) ✅"
+                "الرقم": 1, "اسم ولقب الأستاذ": f"{coord_name_c} (الأستاذ المنسق)",
+                "الصفة": st.session_state["coord_status_diag"], "الرتبة": TEACHER_RANKS_MAP[st.session_state["coord_status_diag"]],
+                "عدد الأفواج المفحوصة": max(1, coord_classes_count), "عدد التلاميذ المفحوصين": coord_tested_count, "حالة التنفيذ": "منفّذ (المنسق) ✅"
             })
-
-        # 2. إدراج باقي الأساتذة المسلّمين
         start_idx = len(diag_teachers_stat_rows) + 1
         for idx, item in enumerate(st.session_state.get("submitted_teachers", [])):
             t_cls = item.get("classes", [])
-            tst_s = sum(c["tested"] for c in t_cls)
             p_status = item.get("status", "أستاذ تعليم ثانوي")
-            p_rank = item.get("rank", TEACHER_RANKS_MAP.get(p_status, 13))
-
             diag_teachers_stat_rows.append({
-                "الرقم": start_idx + idx,
-                "اسم ولقب الأستاذ": item["teacher_name"],
-                "الصفة": p_status,
-                "الرتبة": p_rank,
-                "عدد الأفواج المفحوصة": len(t_cls),
-                "عدد التلاميذ المفحوصين": tst_s,
-                "حالة التنفيذ": "منفّذ ومسلّم ✅"
+                "الرقم": start_idx + idx, "اسم ولقب الأستاذ": item["teacher_name"],
+                "الصفة": p_status, "الرتبة": item.get("rank", TEACHER_RANKS_MAP.get(p_status, 13)),
+                "عدد الأفواج المفحوصة": len(t_cls), "عدد التلاميذ المفحوصين": sum(c["tested"] for c in t_cls), "حالة التنفيذ": "منفّذ ومسلّم ✅"
             })
 
         if diag_teachers_stat_rows:
             st.write("---")
             c_card_h, c_card_clr = st.columns([3.5, 1])
-            with c_card_h:
-                st.markdown(f"##### 📜 البطاقة الإحصائية لأساتذة مادة الرياضيات بالثانوية ({diag_executed_count} أساتذة منفذين):")
-            with c_card_clr:
-                if st.button("♻️ تفريغ الأساتذة المسلمين", key="btn_clr_diag_profs"):
-                    st.session_state["submitted_teachers"] = []
+            c_card_h.markdown(f"##### 📜 البطاقة الإحصائية لأساتذة مادة الرياضيات ({diag_executed_count} منفذين):")
+            if c_card_clr.button("♻️ تفريغ الأساتذة", key="btn_clr_diag_profs"):
+                st.session_state["submitted_teachers"] = []
+                save_teachers_to_db()
+                st.rerun()
+            st.dataframe(pd.DataFrame(diag_teachers_stat_rows), width="stretch", hide_index=True)
+            for idx, t_entry in enumerate(st.session_state["submitted_teachers"]):
+                ci, cd = st.columns([4, 0.8])
+                ci.caption(f"👤 {t_entry['teacher_name']} — " + " ، ".join([f"{c['raw_level']} ({c['class_name']})" for c in t_entry["classes"]]))
+                if cd.button("🗑️ حذف", key=f"del_t_diag_{idx}"):
+                    st.session_state["submitted_teachers"].pop(idx)
                     save_teachers_to_db()
                     st.rerun()
 
-            df_diag_profs_stat = pd.DataFrame(diag_teachers_stat_rows)
-            st.dataframe(df_diag_profs_stat, use_container_width=True, hide_index=True)
-
-            for idx, t_entry in enumerate(st.session_state["submitted_teachers"]):
-                t_classes = t_entry["classes"]
-                classes_txt = " ، ".join([f"{c['raw_level']} ({c['class_name']})" for c in t_classes])
-                ci, cd = st.columns([4, 0.8])
-                with ci:
-                    st.caption(f"👤 {t_entry['teacher_name']} — {classes_txt}")
-                with cd:
-                    if st.button("🗑️ حذف", key=f"del_t_diag_{idx}"):
-                        st.session_state["submitted_teachers"].pop(idx)
-                        save_teachers_to_db()
-                        st.rerun()
-
-        # تجميع نتائج المستويات والشعب
         compiled_levels = {lvl: {"total": 0, "tested": 0, "absent": 0, "teachers": set()} for lvl in OFFICIAL_STREAMS}
         compiled_gaps = {"1_arith": [], "1_geom": [], "1_eq": [], "2_rot": [], "2_func": [], "3_der": [], "3_seq": [], "3_lim": []}
 
         if include_my_classes:
             conn = get_connection()
             try:
-                my_classes = conn.execute("SELECT * FROM classes").fetchall()
-                for mc in my_classes:
+                for mc in conn.execute("SELECT * FROM classes").fetchall():
                     norm_l = normalize_stream(mc["level"])
                     cid = mc["id"]
                     n_tot = conn.execute("SELECT COUNT(*) as c FROM students WHERE class_id = ?", (cid,)).fetchone()["c"]
-                    diag_res = conn.execute("""
-                        SELECT r.* FROM diagnostic_results r 
-                        INNER JOIN students s ON r.student_id = s.id 
-                        WHERE s.class_id = ? AND (r.total > 0 OR r.arithmetic > 0 OR r.algebra > 0 OR r.functions > 0 OR r.geometry > 0)
-                    """, (cid,)).fetchall()
+                    diag_res = conn.execute("SELECT r.* FROM diagnostic_results r INNER JOIN students s ON r.student_id = s.id WHERE s.class_id = ? AND (r.total > 0 OR r.arithmetic > 0 OR r.algebra > 0 OR r.functions > 0 OR r.geometry > 0)", (cid,)).fetchall()
                     n_tst = len(diag_res)
-                    n_abs = max(0, n_tot - n_tst)
-
                     if norm_l in compiled_levels:
                         compiled_levels[norm_l]["total"] += n_tot
                         compiled_levels[norm_l]["tested"] += n_tst
-                        compiled_levels[norm_l]["absent"] += n_abs
+                        compiled_levels[norm_l]["absent"] += max(0, n_tot - n_tst)
                         compiled_levels[norm_l]["teachers"].add(coord_name_c)
-
                         if n_tst > 0:
                             w_ar = (sum(1 for r in diag_res if float(r["arithmetic"] or 0) < 2.5) / n_tst) * 100
                             w_al = (sum(1 for r in diag_res if float(r["algebra"] or 0) < 2.5) / n_tst) * 100
                             w_fn = (sum(1 for r in diag_res if float(r["functions"] or 0) < 2.5) / n_tst) * 100
                             w_gm = (sum(1 for r in diag_res if float(r["geometry"] or 0) < 2.5) / n_tst) * 100
-
-                            if "1" in norm_l:
-                                compiled_gaps["1_arith"].append(w_ar); compiled_gaps["1_geom"].append(w_gm); compiled_gaps["1_eq"].append(w_al)
-                            elif "2" in norm_l:
-                                compiled_gaps["2_rot"].append(w_gm); compiled_gaps["2_func"].append(w_fn)
-                            elif "3" in norm_l:
-                                compiled_gaps["3_der"].append(w_al); compiled_gaps["3_seq"].append(w_ar); compiled_gaps["3_lim"].append(w_fn)
+                            if "1" in norm_l: compiled_gaps["1_arith"].append(w_ar); compiled_gaps["1_geom"].append(w_gm); compiled_gaps["1_eq"].append(w_al)
+                            elif "2" in norm_l: compiled_gaps["2_rot"].append(w_gm); compiled_gaps["2_func"].append(w_fn)
+                            elif "3" in norm_l: compiled_gaps["3_der"].append(w_al); compiled_gaps["3_seq"].append(w_ar); compiled_gaps["3_lim"].append(w_fn)
             finally:
                 conn.close()
 
         for t_entry in st.session_state.get("submitted_teachers", []):
-            t_name = t_entry["teacher_name"]
             for c in t_entry["classes"]:
                 norm_l = c["normalized_stream"]
                 if norm_l in compiled_levels:
                     compiled_levels[norm_l]["total"] += c["total"]
                     compiled_levels[norm_l]["tested"] += c["tested"]
                     compiled_levels[norm_l]["absent"] += c["absent"]
-                    compiled_levels[norm_l]["teachers"].add(t_name)
-
-                    if "1" in norm_l:
-                        compiled_gaps["1_arith"].append(c["t1_fail"])
-                        compiled_gaps["1_geom"].append(c["t4_fail"])
-                        compiled_gaps["1_eq"].append(c["t2_fail"])
-                    elif "2" in norm_l:
-                        compiled_gaps["2_rot"].append(c["t3_fail"])
-                        compiled_gaps["2_func"].append(c["t2_fail"])
-                    elif "3" in norm_l:
-                        compiled_gaps["3_der"].append(c["t1_fail"])
-                        compiled_gaps["3_seq"].append(c["t3_fail"])
-                        compiled_gaps["3_lim"].append(c["t2_fail"])
+                    compiled_levels[norm_l]["teachers"].add(t_entry["teacher_name"])
+                    if "1" in norm_l: compiled_gaps["1_arith"].append(c["t1_fail"]); compiled_gaps["1_geom"].append(c["t4_fail"]); compiled_gaps["1_eq"].append(c["t2_fail"])
+                    elif "2" in norm_l: compiled_gaps["2_rot"].append(c["t3_fail"]); compiled_gaps["2_func"].append(c["t2_fail"])
+                    elif "3" in norm_l: compiled_gaps["3_der"].append(c["t1_fail"]); compiled_gaps["3_seq"].append(c["t3_fail"]); compiled_gaps["3_lim"].append(c["t2_fail"])
 
         grand_total_registered = sum(compiled_levels[lvl]["total"] for lvl in OFFICIAL_STREAMS)
         grand_total_tested = sum(compiled_levels[lvl]["tested"] for lvl in OFFICIAL_STREAMS)
         grand_coverage_rate = round((grand_total_tested / grand_total_registered) * 100, 1) if grand_total_registered > 0 else 0.0
         total_school_math_profs = int(st.session_state["diag_school_total_profs"])
 
-        # =====================================================================
-        # 🏛️ جدول الحصيلة: إظهار عدد أساتذة الثانوية قبل الأساتذة المنفذين
-        # =====================================================================
-        matrix_rows_pure = []
-        matrix_rows_display = []
+        matrix_rows_pure, matrix_rows_display = [], []
         for lvl in OFFICIAL_STREAMS:
-            tot = compiled_levels[lvl]["total"]
-            tst = compiled_levels[lvl]["tested"]
+            tot, tst, n_prof = compiled_levels[lvl]["total"], compiled_levels[lvl]["tested"], len(compiled_levels[lvl]["teachers"])
             cov = round((tst / tot) * 100, 1) if tot > 0 else 0.0
-            n_prof = len(compiled_levels[lvl]["teachers"])
+            matrix_rows_pure.append({"المستوى الدراسي": lvl, "عدد التلاميذ الإجمالي": tot, "عدد التلاميذ الحاضرين": tst, "نسبة التغطية": f"{cov}%", "عدد أساتذة الثانوية": total_school_math_profs, "عدد الأساتذة المنفذين": n_prof})
+            matrix_rows_display.append({"المستوى الدراسي": f"<b>{lvl}</b>", "عدد التلاميذ الإجمالي": tot, "عدد التلاميذ الحاضرين": f"<span style='color:green;font-weight:bold;'>{tst}</span>", "نسبة التغطية": f"<b>{cov}%</b>", "عدد أساتذة الثانوية": f"<span style='color:#1e3a8a;font-weight:bold;'>{total_school_math_profs}</span>", "عدد الأساتذة المنفذين": f"<b>{n_prof}</b>"})
+        matrix_rows_display.append({"المستوى الدراسي": "<b style='color:#1E88E5;'>🏛️ المجموع العام</b>", "عدد التلاميذ الإجمالي": f"<b>{grand_total_registered}</b>", "عدد التلاميذ الحاضرين": f"<b style='color:green;'>{grand_total_tested}</b>", "نسبة التغطية": f"<b style='color:#1E88E5;'>{grand_coverage_rate}%</b>", "عدد أساتذة الثانوية": f"<b style='color:#1e3a8a;'>{total_school_math_profs}</b>", "عدد الأساتذة المنفذين": f"<b style='color:#047857;'>{diag_executed_count}</b>"})
 
-            matrix_rows_pure.append({
-                "المستوى الدراسي": lvl,
-                "عدد التلاميذ الإجمالي": tot,
-                "عدد التلاميذ الحاضرين": tst,
-                "نسبة التغطية": f"{cov}%",
-                "عدد أساتذة الثانوية": total_school_math_profs,
-                "عدد الأساتذة المنفذين": n_prof
-            })
-            matrix_rows_display.append({
-                "المستوى الدراسي": f"<b>{lvl}</b>",
-                "عدد التلاميذ الإجمالي": tot,
-                "عدد التلاميذ الحاضرين": f"<span style='color:green; font-weight:bold;'>{tst}</span>",
-                "نسبة التغطية": f"<b>{cov}%</b>",
-                "عدد أساتذة الثانوية": f"<span style='color:#1e3a8a; font-weight:bold;'>{total_school_math_profs}</span>",
-                "عدد الأساتذة المنفذين": f"<span style='font-weight:bold;'>{n_prof}</span>"
-            })
-
-        matrix_rows_display.append({
-            "المستوى الدراسي": "<b style='color:#1E88E5; font-size:1.1em;'>🏛️ المجموع العام للمؤسسة</b>",
-            "عدد التلاميذ الإجمالي": f"<b style='font-size:1.1em;'>{grand_total_registered}</b>",
-            "عدد التلاميذ الحاضرين": f"<b style='color:green; font-size:1.1em;'>{grand_total_tested}</b>",
-            "نسبة التغطية": f"<b style='color:#1E88E5; font-size:1.1em;'>{grand_coverage_rate}%</b>",
-            "عدد أساتذة الثانوية": f"<b style='color:#1e3a8a; font-size:1.1em;'>{total_school_math_profs}</b>",
-            "عدد الأساتذة المنفذين": f"<b style='color:#047857; font-size:1.1em;'>{diag_executed_count}</b>"
-        })
-
-        def get_avg_gap(key, default_val):
-            lst = compiled_gaps[key]
-            return round(sum(lst) / len(lst), 1) if len(lst) > 0 else default_val
-
-        g_1_arith = get_avg_gap("1_arith", 45.0)
-        g_1_geom = get_avg_gap("1_geom", 55.0)
-        g_1_eq = get_avg_gap("1_eq", 40.0)
-        g_2_rot = get_avg_gap("2_rot", 58.0)
-        g_2_func = get_avg_gap("2_func", 47.0)
-        g_3_der = get_avg_gap("3_der", 44.0)
-        g_3_seq = get_avg_gap("3_seq", 52.0)
-        g_3_lim = get_avg_gap("3_lim", 48.0)
+        get_avg_gap = lambda k, d: round(sum(compiled_gaps[k]) / len(compiled_gaps[k]), 1) if compiled_gaps[k] else d
+        g_1_arith, g_1_geom, g_1_eq = get_avg_gap("1_arith", 45.0), get_avg_gap("1_geom", 55.0), get_avg_gap("1_eq", 40.0)
+        g_2_rot, g_2_func = get_avg_gap("2_rot", 58.0), get_avg_gap("2_func", 47.0)
+        g_3_der, g_3_seq, g_3_lim = get_avg_gap("3_der", 44.0), get_avg_gap("3_seq", 52.0), get_avg_gap("3_lim", 48.0)
 
         st.write("---")
         st.markdown("### 🏛️ جدول الحصيلة الإجمالية للثانوية (المذكرة 08):")
         render_artistic_table(matrix_rows_display)
 
-        st.markdown("##### 2) الخريطة التشخيصية وبؤر التعثر بالمؤسسة (المذكرة 08):")
+        st.markdown("##### 2) الخريطة التشخيصية وبؤر التعثر بالمؤسسة:")
         cg1, cg2, cg3 = st.columns(3)
-        with cg1:
-            st.markdown(f"<div class='art-card'><b>• الأولى ثانوي:</b><br>- الحساب: <b style='color:red;'>{g_1_arith}%</b><br>- الهندسة: <b style='color:red;'>{g_1_geom}%</b><br>- المعادلات: <b style='color:red;'>{g_1_eq}%</b></div>", unsafe_allow_html=True)
-        with cg2:
-            st.markdown(f"<div class='art-card'><b>• الثانية ثانوي:</b><br>- الدوران والزوايا: <b style='color:red;'>{g_2_rot}%</b><br>- الدوال: <b style='color:red;'>{g_2_func}%</b></div>", unsafe_allow_html=True)
-        with cg3:
-            st.markdown(f"<div class='art-card'><b>• الثالثة ثانوي:</b><br>- الاشتقاقية: <b style='color:red;'>{g_3_der}%</b><br>- المتتاليات: <b style='color:red;'>{g_3_seq}%</b><br>- النهايات: <b style='color:red;'>{g_3_lim}%</b></div>", unsafe_allow_html=True)
+        cg1.markdown(f"<div class='art-card'><b>• الأولى ثانوي:</b><br>- الحساب: <b style='color:red;'>{g_1_arith}%</b><br>- الهندسة: <b style='color:red;'>{g_1_geom}%</b><br>- المعادلات: <b style='color:red;'>{g_1_eq}%</b></div>", unsafe_allow_html=True)
+        cg2.markdown(f"<div class='art-card'><b>• الثانية ثانوي:</b><br>- الدوران والزوايا: <b style='color:red;'>{g_2_rot}%</b><br>- الدوال: <b style='color:red;'>{g_2_func}%</b></div>", unsafe_allow_html=True)
+        cg3.markdown(f"<div class='art-card'><b>• الثالثة ثانوي:</b><br>- الاشتقاقية: <b style='color:red;'>{g_3_der}%</b><br>- المتتاليات: <b style='color:red;'>{g_3_seq}%</b><br>- النهايات: <b style='color:red;'>{g_3_lim}%</b></div>", unsafe_allow_html=True)
 
         st.write("---")
         col_q1, col_q2 = st.columns(2)
@@ -6052,7 +5948,6 @@ elif menu == M_COORDINATOR or "المنسق" in menu:
             c_m2 = st.checkbox("سلاسل تمارين علاجية منزلية مطبوعة أو رقمية.", value=True, key="diag_cm2")
             c_m3 = st.checkbox("أنشطة تفويجية داخل القسم لعلاج الفجوات الحرجة.", value=True, key="diag_cm3")
             c_resp = st.radio("مستوى استجابة التلاميذ:", ["ممتازة وسريعة", "متوسطة (تحتاج وقت أطول)", "ضعيفة"], index=1, key="diag_cresp")
-
         with col_q2:
             st.markdown("##### 4) حوكمة التنسيق الداخلي والأساتذة الجدد:")
             c_new_t = st.number_input("عدد الأساتذة الجدد / المستخلفين بالمؤسسة:", 0, 20, 1, key="diag_cnewt")
@@ -6061,58 +5956,34 @@ elif menu == M_COORDINATOR or "المنسق" in menu:
             c_g3 = st.checkbox("زيارة بيداغوجية داخلية لمتابعة تطبيقهم للمعالجة.", value=True, key="diag_cg3")
 
         col_obs1, col_obs2 = st.columns(2)
-        with col_obs1:
-            c_obs1 = st.text_input("أبرز عائق 1:", value="اكتظاظ بعض الأفواج ونقص الحجوم الزمنية المخصصة للمادة.", key="diag_cobs1")
-            c_obs2 = st.text_input("أبرز عائق 2:", value="تفاوت كبير في المكتسبات القبلية وضعف آليات الحساب الجبري.", key="diag_cobs2")
-        with col_obs2:
-            c_prop1 = st.text_input("مقترح 1 لتجويد الأداء:", value="تفعيل ورشات التعلم بالأقران واستثمار برمجية GeoGebra.", key="diag_cprop1")
-            c_prop2 = st.text_input("مقترح 2 لتجويد الأداء:", value="مواصلة اعتماد حصص الـ 10 دقائق في مرحلة الانطلاق.", key="diag_cprop2")
+        c_obs1 = col_obs1.text_input("أبرز عائق 1:", value="اكتظاظ بعض الأفواج ونقص الحجوم الزمنية المخصصة للمادة.", key="diag_cobs1")
+        c_obs2 = col_obs1.text_input("أبرز عائق 2:", value="تفاوت كبير في المكتسبات القبلية وضعف آليات الحساب الجبري.", key="diag_cobs2")
+        c_prop1 = col_obs2.text_input("مقترح 1 لتجويد الأداء:", value="تفعيل ورشات التعلم بالأقران واستثمار برمجية GeoGebra.", key="diag_cprop1")
+        c_prop2 = col_obs2.text_input("مقترح 2 لتجويد الأداء:", value="مواصلة اعتماد حصص الـ 10 دقائق في مرحلة الانطلاق.", key="diag_cprop2")
 
         st.write("---")
         col_send_m08, col_pdf_m08, col_dl_m08 = st.columns([2.2, 2.0, 1.4])
-
         with col_send_m08:
-            if st.button("🚀 إرسال تقرير المذكرة 08 إلى منصة السيد المفتش علي عبد الصادوق", type="primary", use_container_width=True, key="btn_send_memo08_main"):
+            if st.button("🚀 إرسال تقرير المذكرة 08 إلى منصة السيد المفتش علي عبد الصادوق", type="primary", width="stretch", key="btn_send_memo08_main"):
                 with st.spinner("جاري الإرسال السحابي إلى منصة التفتيش..."):
                     try:
-                        safe_k = re.sub(r'[.$#\[\]/\\]', '_', high_school_c.strip())
-                        encoded_school_key_m08 = urllib.parse.quote(safe_k)
-
-                        # إرسال البيانات شاملة المنسق والبطاقة الإحصائية الكاملة
+                        _, encoded_school_key_m08 = get_school_keys(high_school_c)
                         m08_payload = sanitize_firebase({
-                            "school_name": high_school_c,
-                            "coordinator_name": coord_name_c,
+                            "school_name": high_school_c, "coordinator_name": coord_name_c,
                             "coordinator_status": st.session_state["coord_status_diag"],
                             "coordinator_rank": TEACHER_RANKS_MAP[st.session_state["coord_status_diag"]],
-                            "school_year": s_year_c,
-                            "total_school_teachers": total_school_math_profs,
-                            "executed_teachers_count": diag_executed_count,
-                            "execution_rate": f"{cov_profs_rate}%",
-                            "teachers_card": diag_teachers_stat_rows,     # <-- البطاقة الكاملة متضمنة المنسق
-                            "sent_at": date.today().strftime('%d/%m/%Y %H:%M'),
+                            "school_year": s_year_c, "total_school_teachers": total_school_math_profs,
+                            "executed_teachers_count": diag_executed_count, "execution_rate": f"{cov_profs_rate}%",
+                            "teachers_card": diag_teachers_stat_rows, "sent_at": algeria_now_dt().strftime('%d/%m/%Y %H:%M'),
                             "quantitative_table": matrix_rows_pure,
-                            "grand_total": {
-                                "registered": grand_total_registered, "tested": grand_total_tested,
-                                "coverage": grand_coverage_rate,
-                                "school_teachers_count": total_school_math_profs,
-                                "teachers_count": diag_executed_count
-                            },
-                            "gaps": {
-                                "1_arith": g_1_arith, "1_geom": g_1_geom, "1_eq": g_1_eq,
-                                "2_rot": g_2_rot, "2_func": g_2_func,
-                                "3_der": g_3_der, "3_seq": g_3_seq, "3_lim": g_3_lim
-                            },
-                            "qualitative": {
-                                "m_15min": c_m1, "m_hw": c_m2, "m_group": c_m3,
-                                "response_level": c_resp, "new_teachers": c_new_t,
-                                "g_kit": c_g1, "g_meeting": c_g2, "g_visit": c_g3,
-                                "obs_1": c_obs1, "obs_2": c_obs2, "prop_1": c_prop1, "prop_2": c_prop2
-                            }
+                            "grand_total": {"registered": grand_total_registered, "tested": grand_total_tested, "coverage": grand_coverage_rate, "school_teachers_count": total_school_math_profs, "teachers_count": diag_executed_count},
+                            "gaps": {"1_arith": g_1_arith, "1_geom": g_1_geom, "1_eq": g_1_eq, "2_rot": g_2_rot, "2_func": g_2_func, "3_der": g_3_der, "3_seq": g_3_seq, "3_lim": g_3_lim},
+                            "qualitative": {"m_15min": c_m1, "m_hw": c_m2, "m_group": c_m3, "response_level": c_resp, "new_teachers": c_new_t, "g_kit": c_g1, "g_meeting": c_g2, "g_visit": c_g3, "obs_1": c_obs1, "obs_2": c_obs2, "prop_1": c_prop1, "prop_2": c_prop2}
                         })
-                        FIREBASE_URL = "https://oran03-maths-default-rtdb.firebaseio.com/reports"
-                        resp = requests.put(f"{FIREBASE_URL}/{encoded_school_key_m08}.json", json=m08_payload, timeout=12)
+                        resp = requests.patch(f"{FIREBASE_REPORTS_URL}/{encoded_school_key_m08}.json", json=m08_payload, timeout=12)
                         if resp.status_code == 200:
-                            st.success(f"🎉 تم بنجاح تسليم تقرير المذكرة 08 لثانوية ({high_school_c}) متضمناً البطاقة الإحصائية لـ ({diag_executed_count} من أصل {total_school_math_profs} أساتذة) إلى منصة السيد المفتش!")
+                            patch_school_receipt("memo08", {"type": "تقرير المذكرة 08", "tested": grand_total_tested})
+                            st.success(f"🎉 تم تسليم تقرير المذكرة 08 لثانوية ({high_school_c}) ووصل إشعار الاستلام إلى منصة السيد المفتش!")
                             st.balloons()
                         else:
                             st.error(f"خطأ في الاتصال: {resp.status_code}")
@@ -6120,261 +5991,72 @@ elif menu == M_COORDINATOR or "المنسق" in menu:
                         st.error(f"خطأ في الاتصال: {ex}")
 
         with col_pdf_m08:
-            pdf_q_rows = ""
-            for idx, r in enumerate(matrix_rows_pure, 1):
-                pdf_q_rows += f"""
-                <tr>
-                    <td style="padding:4px; border:1px solid #000; text-align:center;">{idx}</td>
-                    <td style="padding:4px; border:1px solid #000; text-align:right; font-weight:bold;">{r.get('المستوى الدراسي', '—')}</td>
-                    <td style="padding:4px; border:1px solid #000; text-align:center;">{r.get('عدد التلاميذ الإجمالي', 0)}</td>
-                    <td style="padding:4px; border:1px solid #000; text-align:center; font-weight:bold;">{r.get('عدد التلاميذ الحاضرين', 0)}</td>
-                    <td style="padding:4px; border:1px solid #000; text-align:center;">{r.get('نسبة التغطية', '0%')}</td>
-                    <td style="padding:4px; border:1px solid #000; text-align:center; font-weight:bold; color:#1e3a8a;">{r.get('عدد أساتذة الثانوية', total_school_math_profs)}</td>
-                    <td style="padding:4px; border:1px solid #000; text-align:center;">{r.get('عدد الأساتذة المنفذين', 1)}</td>
-                </tr>
-                """
-
-            pdf_profs_rows = ""
-            for p in diag_teachers_stat_rows:
-                pdf_profs_rows += f"""
-                <tr>
-                    <td style="padding:3px; border:1px solid #000; text-align:center;">{p['الرقم']}</td>
-                    <td style="padding:3px; border:1px solid #000; text-align:right; font-weight:bold;">{p['اسم ولقب الأستاذ']}</td>
-                    <td style="padding:3px; border:1px solid #000; text-align:center;">{p['الصفة']}</td>
-                    <td style="padding:3px; border:1px solid #000; text-align:center; font-weight:bold;">{p['الرتبة']}</td>
-                    <td style="padding:3px; border:1px solid #000; text-align:center;">{p['عدد الأفواج المفحوصة']}</td>
-                    <td style="padding:3px; border:1px solid #000; text-align:center;">{p['عدد التلاميذ المفحوصين']}</td>
-                    <td style="padding:3px; border:1px solid #000; text-align:center; font-weight:bold; color:green;">منفّذ</td>
-                </tr>
-                """
-
+            pdf_q_rows = "".join([
+                f"<tr><td style='padding:4px;border:1px solid #000;text-align:center;'>{i}</td><td style='padding:4px;border:1px solid #000;font-weight:bold;'>{r['المستوى الدراسي']}</td><td style='padding:4px;border:1px solid #000;text-align:center;'>{r['عدد التلاميذ الإجمالي']}</td><td style='padding:4px;border:1px solid #000;text-align:center;font-weight:bold;'>{r['عدد التلاميذ الحاضرين']}</td><td style='padding:4px;border:1px solid #000;text-align:center;'>{r['نسبة التغطية']}</td><td style='padding:4px;border:1px solid #000;text-align:center;color:#1e3a8a;font-weight:bold;'>{r['عدد أساتذة الثانوية']}</td><td style='padding:4px;border:1px solid #000;text-align:center;'>{r['عدد الأساتذة المنفذين']}</td></tr>"
+                for i, r in enumerate(matrix_rows_pure, 1)
+            ])
+            pdf_profs_rows = "".join([
+                f"<tr><td style='padding:3px;border:1px solid #000;text-align:center;'>{p['الرقم']}</td><td style='padding:3px;border:1px solid #000;font-weight:bold;'>{p['اسم ولقب الأستاذ']}</td><td style='padding:3px;border:1px solid #000;text-align:center;'>{p['الصفة']}</td><td style='padding:3px;border:1px solid #000;text-align:center;font-weight:bold;'>{p['الرتبة']}</td><td style='padding:3px;border:1px solid #000;text-align:center;'>{p['عدد الأفواج المفحوصة']}</td><td style='padding:3px;border:1px solid #000;text-align:center;'>{p['عدد التلاميذ المفحوصين']}</td><td style='padding:3px;border:1px solid #000;text-align:center;color:green;font-weight:bold;'>منفّذ</td></tr>"
+                for p in diag_teachers_stat_rows
+            ])
             m08_pdf_html = f"""
-            <!DOCTYPE html>
-            <html dir="rtl" lang="ar">
-            <head>
-                <meta charset="UTF-8">
-                <style>
-                    body {{ font-family: 'Cairo', Arial, sans-serif; direction: rtl; text-align: right; margin: 0; color: #000; }}
-                    @page {{ size: A4 portrait; margin: 10mm; }}
-                    .page-break {{ page-break-after: always; }}
-                    .header-box {{ text-align: center; border-bottom: 2px solid #000; padding-bottom: 5px; margin-bottom: 10px; }}
-                    .info-table {{ width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 11px; }}
-                    .info-table td {{ border: none; padding: 3px; }}
-                    .content-table {{ width: 100%; border-collapse: collapse; font-size: 9.5px; margin-bottom: 10px; }}
-                    .content-table th, .content-table td {{ border: 1px solid #000; padding: 4px; }}
-                    .content-table th {{ background-color: #f1f5f9; text-align: center; font-weight: bold; }}
-                    .box-title {{ background: #e2e8f0; border: 1px solid #000; padding: 5px 8px; font-weight: bold; font-size: 11px; margin-bottom: 6px; border-radius: 3px; }}
-                    .text-block {{ font-size: 10.5px; line-height: 1.8; margin-bottom: 8px; text-align: justify; }}
-                </style>
-            </head>
-            <body>
-
-                <div class="page-break">
-                    <div class="header-box">
-                        <h3 style="margin: 0; font-size: 13px;">الجمهورية الجزائرية الديمقراطية الشعبية — وزارة التربية الوطنية</h3>
-                        <h4 style="margin: 2px 0; font-size: 11px;">مديرية التربية لولاية وهران — المقاطعة التفتيشية رقم 03</h4>
-                        <p style="margin: 2px 0; font-weight: 900; font-size: 12px; color: #1e3a8a;">
-                            تقرير استثمار نتائج التقويم التشخيصي لمادة الرياضيات (المذكرة التوجيهية رقم 08/2026)
-                        </p>
-                    </div>
-
-                    <table class="info-table">
-                        <tr>
-                            <td><b>المؤسسة التعليمية:</b> ثانوية {high_school_c}</td>
-                            <td><b>الأستاذ(ة) المنسق(ة):</b> {coord_name_c} ({st.session_state['coord_status_diag']} - صنف {TEACHER_RANKS_MAP[st.session_state['coord_status_diag']]})</td>
-                            <td><b>الموسم الدراسي:</b> {s_year_c}</td>
-                        </tr>
-                        <tr>
-                            <td><b>مفتش التعليم الثانوي:</b> علي عبد الصادوق</td>
-                            <td><b>تاريخ الإنجاز:</b> {date.today().strftime('%d/%m/%Y')}</td>
-                            <td><b>حالة التقرير:</b> معتمد ورسمي</td>
-                        </tr>
-                    </table>
-
-                    <div class="box-title">1) الحصيلة الكمية العامة وهيئة تدريس مادة الرياضيات:</div>
-                    <table class="content-table" style="text-align:center; font-size:11px; margin-bottom:12px;">
-                        <tr>
-                            <th>التعداد الإجمالي للتلاميذ</th>
-                            <th>عدد التلاميذ المفحوصين</th>
-                            <th>عدد الغيابات الكلية</th>
-                            <th>نسبة التغطية العامة</th>
-                            <th>عدد أساتذة الثانوية</th>
-                            <th>عدد الأساتذة المنفذين</th>
-                        </tr>
-                        <tr>
-                            <td style="font-weight:bold;">{grand_total_registered} تلميذ</td>
-                            <td style="font-weight:bold; color:green;">{grand_total_tested} تلميذ</td>
-                            <td style="font-weight:bold; color:red;">{max(0, grand_total_registered - grand_total_tested)}</td>
-                            <td style="font-weight:bold; font-size:12px;">{grand_coverage_rate}%</td>
-                            <td style="font-weight:bold; color:#1e3a8a;">{total_school_math_profs} أساتذة</td>
-                            <td style="font-weight:bold; color:green;">{diag_executed_count} أساتذة ({cov_profs_rate}%)</td>
-                        </tr>
-                    </table>
-
-                    <div class="box-title">البطاقة الإحصائية لأساتذة مادة الرياضيات بالثانوية (تحديد الصفة والرتبة):</div>
-                    <table class="content-table" style="font-size:9px; margin-bottom:12px;">
-                        <thead>
-                            <tr>
-                                <th style="width:5%;">الرقم</th>
-                                <th style="width:30%;">اسم ولقب الأستاذ</th>
-                                <th style="width:20%;">الصفة المهنية</th>
-                                <th style="width:10%;">الرتبة</th>
-                                <th style="width:12%;">الأفواج</th>
-                                <th style="width:13%;">المفحوصون</th>
-                                <th style="width:10%;">الحالة</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {pdf_profs_rows}
-                        </tbody>
-                    </table>
-
-                    <div class="box-title">جدول الحصيلة الكمية المفصلة حسب الشعب التعليمية الـ 14:</div>
-                    <table class="content-table">
-                        <thead>
-                            <tr>
-                                <th style="width:5%;">الرقم</th>
-                                <th style="width:30%;">المستوى والشعبة التعليمية</th>
-                                <th style="width:13%;">المسجلون</th>
-                                <th style="width:13%;">الحاضرون</th>
-                                <th style="width:13%;">نسبة التغطية</th>
-                                <th style="width:13%;">عدد أساتذة الثانوية</th>
-                                <th style="width:13%;">الأساتذة المنفذون</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {pdf_q_rows}
-                        </tbody>
-                    </table>
+            <!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="UTF-8"><style>
+            body {{ font-family:'Cairo',Arial,sans-serif; direction:rtl; text-align:right; color:#000; }}
+            @page {{ size:A4 portrait; margin:10mm; }} .page-break {{ page-break-after:always; }}
+            .header-box {{ text-align:center; border-bottom:2px solid #000; padding-bottom:5px; margin-bottom:10px; }}
+            .info-table {{ width:100%; border-collapse:collapse; margin-bottom:10px; font-size:11px; }}
+            .content-table {{ width:100%; border-collapse:collapse; font-size:9.5px; margin-bottom:10px; }}
+            .content-table th, .content-table td {{ border:1px solid #000; padding:4px; }}
+            .content-table th {{ background:#f1f5f9; text-align:center; }}
+            .box-title {{ background:#e2e8f0; border:1px solid #000; padding:5px 8px; font-weight:bold; font-size:11px; margin-bottom:6px; }}
+            </style></head><body>
+            <div class="page-break">
+                <div class="header-box"><h3 style="margin:0;font-size:13px;">الجمهورية الجزائرية الديمقراطية الشعبية — وزارة التربية الوطنية</h3><h4 style="margin:2px 0;font-size:11px;">مديرية التربية لولاية وهران — المقاطعة التفتيشية رقم 03</h4><p style="margin:2px 0;font-weight:900;font-size:12px;color:#1e3a8a;">تقرير استثمار نتائج التقويم التشخيصي لمادة الرياضيات (المذكرة التوجيهية 08/2026)</p></div>
+                <table class="info-table"><tr><td><b>المؤسسة:</b> ثانوية {high_school_c}</td><td><b>المنسق(ة):</b> {coord_name_c} ({st.session_state['coord_status_diag']} - صنف {TEACHER_RANKS_MAP[st.session_state['coord_status_diag']]})</td><td><b>الموسم:</b> {s_year_c}</td></tr><tr><td><b>المفتش:</b> علي عبد الصادوق</td><td><b>التاريخ:</b> {algeria_now_dt().strftime('%d/%m/%Y')}</td><td><b>الحالة:</b> معتمد</td></tr></table>
+                <div class="box-title">1) الحصيلة الكمية العامة وهيئة التدريس:</div>
+                <table class="content-table" style="text-align:center;"><tr><th>الإجمالي</th><th>المفحوصون</th><th>الغياب</th><th>نسبة التغطية</th><th>أساتذة الثانوية</th><th>المنفذون</th></tr><tr><td><b>{grand_total_registered}</b></td><td style="color:green;"><b>{grand_total_tested}</b></td><td style="color:red;"><b>{max(0, grand_total_registered-grand_total_tested)}</b></td><td><b>{grand_coverage_rate}%</b></td><td><b>{total_school_math_profs}</b></td><td style="color:green;"><b>{diag_executed_count} ({cov_profs_rate}%)</b></td></tr></table>
+                <div class="box-title">البطاقة الإحصائية لأساتذة الرياضيات:</div>
+                <table class="content-table"><thead><tr><th>م</th><th>الاسم واللقب</th><th>الصفة</th><th>الرتبة</th><th>الأفواج</th><th>المفحوصون</th><th>الحالة</th></tr></thead><tbody>{pdf_profs_rows}</tbody></table>
+                <div class="box-title">جدول الحصيلة الكمية للشعب الـ 14:</div>
+                <table class="content-table"><thead><tr><th>م</th><th>المستوى والشعبة</th><th>المسجلون</th><th>الحاضرون</th><th>التغطية</th><th>أساتذة الثانوية</th><th>المنفذون</th></tr></thead><tbody>{pdf_q_rows}</tbody></table>
+            </div>
+            <div>
+                <div class="header-box"><h4 style="margin:0;">المقاطعة التفتيشية رقم 03 — ثانوية {high_school_c}</h4><p style="margin:2px 0;font-weight:800;">الخريطة التشخيصية والتقرير البيداغوجي النوعي</p></div>
+                <div class="box-title">2) بؤر التعثر المعرفية:</div>
+                <table class="content-table"><thead><tr><th>المستوى</th><th>بؤر التعثر</th><th>المتوسط</th></tr></thead><tbody>
+                    <tr><td style="text-align:center;"><b>1AS</b></td><td>الحساب ({g_1_arith}%) | الهندسة ({g_1_geom}%) | المعادلات ({g_1_eq}%)</td><td style="text-align:center;color:red;"><b>{round((g_1_arith+g_1_geom+g_1_eq)/3,1)}%</b></td></tr>
+                    <tr><td style="text-align:center;"><b>2AS</b></td><td>الدوران والمثلثات ({g_2_rot}%) | الدوال ({g_2_func}%)</td><td style="text-align:center;color:red;"><b>{round((g_2_rot+g_2_func)/2,1)}%</b></td></tr>
+                    <tr><td style="text-align:center;"><b>3AS</b></td><td>الاشتقاقية ({g_3_der}%) | المتتاليات ({g_3_seq}%) | النهايات ({g_3_lim}%)</td><td style="text-align:center;color:red;"><b>{round((g_3_der+g_3_seq+g_3_lim)/3,1)}%</b></td></tr>
+                </tbody></table>
+                <div class="box-title">3) آليات المعالجة والاستجابة:</div>
+                <p style="font-size:10.5px;">{'[✓] دعم 15 د ' if c_m1 else ''}{'[✓] تمارين منزلية ' if c_m2 else ''}{'[✓] تفويج وأقران' if c_m3 else ''} — <b>الاستجابة:</b> {c_resp}</p>
+                <div class="box-title">4) التنسيق ومرافقة الجدد ({c_new_t}):</div>
+                <p style="font-size:10.5px;">{'[✓] الحقيبة الرقمية ' if c_g1 else ''}{'[✓] اجتماع تنسيقي ' if c_g2 else ''}{'[✓] زيارة داخلية' if c_g3 else ''}</p>
+                <div class="box-title">5) العوائق والمقترحات:</div>
+                <table class="content-table"><tr><td><b>العوائق:</b><br>1. {c_obs1}<br>2. {c_obs2}</td><td><b>المقترحات:</b><br>1. {c_prop1}<br>2. {c_prop2}</td></tr></table>
+                <div style="display:flex;justify-content:space-between;margin-top:35px;font-weight:bold;font-size:11px;">
+                    <div style="text-align:center;">المنسق(ة): {coord_name_c}<br><br>..................</div>
+                    <div style="text-align:center;">المدير(ة): ثانوية {high_school_c}<br><br>..................</div>
+                    <div style="text-align:center;">المفتش: علي عبد الصادوق<br><br>..................</div>
                 </div>
-
-                <div>
-                    <div class="header-box">
-                        <h4 style="margin: 0; font-size: 11px;">المقاطعة التفتيشية رقم 03 — ثانوية {high_school_c}</h4>
-                        <p style="margin: 2px 0; font-weight: 800; font-size: 11px;">الخريطة التشخيصية واستراتيجية المعالجة البيداغوجية (تابع تقرير المذكرة 08)</p>
-                    </div>
-
-                    <div class="box-title">2) الخريطة التشخيصية وبؤر التعثر المعرفية المرصودة بالمؤسسة:</div>
-                    <table class="content-table">
-                        <thead>
-                            <tr style="background:#e0f2fe;">
-                                <th style="width:25%;">المستوى التعليمي</th>
-                                <th style="width:50%;">بؤر التعثر الأكثر خطورة المشخصة</th>
-                                <th style="width:25%;">متوسط نسبة التعثر بالمؤسسة</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td style="text-align:center; font-weight:bold;">السنة الأولى ثانوي (1AS)</td>
-                                <td>الحساب على الجذور وقوى 10 ({g_1_arith}%) | الهندسة والحساب الشعاعي ({g_1_geom}%) | المعادلات والحصر ({g_1_eq}%)</td>
-                                <td style="text-align:center; font-weight:bold; color:red;">{round((g_1_arith + g_1_geom + g_1_eq)/3, 1)}%</td>
-                            </tr>
-                            <tr>
-                                <td style="text-align:center; font-weight:bold;">السنة الثانية ثانوي (2AS)</td>
-                                <td>الدوران والزوايا الموجهة وحساب المثلثات ({g_2_rot}%) | عموميات على الدوال والتمثيل البياني ({g_2_func}%)</td>
-                                <td style="text-align:center; font-weight:bold; color:red;">{round((g_2_rot + g_2_func)/2, 1)}%</td>
-                            </tr>
-                            <tr>
-                                <td style="text-align:center; font-weight:bold;">السنة الثالثة ثانوي (3AS)</td>
-                                <td>الاشتقاقية والمماس ({g_3_der}%) | المتتاليات العددية والتراجع ({g_3_seq}%) | النهايات وحالات عدم التعيين ({g_3_lim}%)</td>
-                                <td style="text-align:center; font-weight:bold; color:red;">{round((g_3_der + g_3_seq + g_3_lim)/3, 1)}%</td>
-                            </tr>
-                        </tbody>
-                    </table>
-
-                    <div class="box-title" style="margin-top:10px;">3) تقييم تنفيذ حصص المعالجة البيداغوجية:</div>
-                    <div class="text-block" style="background:#fafafa; border:1px solid #cbd5e1; padding:8px; border-radius:4px;">
-                        • <b>آليات التدخل الميداني المعتمدة بالمؤسسة:</b> 
-                        {'[✓] حصص دعم مدمجة في الـ 15 دقيقة الأولى من كل حصة | ' if c_m1 else ''}
-                        {'[✓] سلاسل تمارين علاجية منزلية مركزة | ' if c_m2 else ''}
-                        {'[✓] تفعيل مخطط الجلوس الذكي والتعلم بالأقران | ' if c_m3 else ''}<br>
-                        • <b>مستوى استجابة وتفاعل التلاميذ مع المعالجة:</b> <b style="color:#1e3a8a;">{c_resp}</b>
-                    </div>
-
-                    <div class="box-title" style="margin-top:10px;">4) حوكمة التنسيق الداخلي ومرافقة الأساتذة الجدد:</div>
-                    <div class="text-block" style="background:#fafafa; border:1px solid #cbd5e1; padding:8px; border-radius:4px;">
-                        • <b>تعداد الأساتذة الجدد / المستخلفين بالمؤسسة:</b> {c_new_t} أساتذة.<br>
-                        • <b>إجراءات المرافقة المنجزة:</b>
-                        {'[✓] تسليم الحقيبة الرقمية لملتقى أبريل فور التحاقهم | ' if c_g1 else ''}
-                        {'[✓] عقد جلسات تنسيقية داخلية مصغرة | ' if c_g2 else ''}
-                        {'[✓] برمجة زيارات بيداغوجية تبادلية لمتابعة تطبيق المعالجة' if c_g3 else ''}
-                    </div>
-
-                    <div class="box-title" style="margin-top:10px;">5) الصعوبات الميدانية ومقترحات الفريق التربوي:</div>
-                    <table class="content-table" style="margin-bottom:15px;">
-                        <tr>
-                            <td style="width:50%; vertical-align:top;">
-                                <b>أبرز العوائق المرصودة:</b><br>
-                                1. {c_obs1}<br>
-                                2. {c_obs2}
-                            </td>
-                            <td style="width:50%; vertical-align:top;">
-                                <b>مقترحات تجويد الأداء المرفوعة للمفتشية:</b><br>
-                                1. {c_prop1}<br>
-                                2. {c_prop2}
-                            </td>
-                        </tr>
-                    </table>
-
-                    <div style="display:flex; justify-content:space-between; margin-top:35px; font-weight:bold; font-size:11px;">
-                        <div style="text-align:center;">
-                            الأستاذ(ة) المنسق(ة):<br>
-                            <b>{coord_name_c}</b><br><br>
-                            .............................................
-                        </div>
-                        <div style="text-align:center;">
-                            السيد(ة) مدير(ة) الثانوية:<br>
-                            <b>ثانوية {high_school_c}</b><br><br>
-                            .............................................
-                        </div>
-                        <div style="text-align:center;">
-                            مفتش التعليم الثانوي لمادة الرياضيات:<br>
-                            <b>الأستاذ: علي عبد الصادوق</b><br><br>
-                            .............................................
-                        </div>
-                    </div>
-                </div>
-
-            </body>
-            </html>
-            """
-
-            m08_pdf_bytes, m08_pdf_mime = convert_html_to_pdf(m08_pdf_html)
-            m08_pdf_ext = "pdf" if m08_pdf_mime == "application/pdf" else "html"
-
-            st.download_button(
-                label="📑 تحميل تقرير المذكرة 08 كاملاً (ملف PDF معتمد للطباعة)",
-                data=m08_pdf_bytes,
-                file_name=f"تقرير_المذكرة_08_{high_school_c.replace(' ', '_')}.{m08_pdf_ext}",
-                mime=m08_pdf_mime,
-                type="primary",
-                use_container_width=True,
-                key="btn_download_m08_official_pdf"
-            )
+            </div></body></html>"""
+            m08_pdf_b, m08_pdf_m = convert_html_to_pdf(m08_pdf_html)
+            st.download_button("📑 تحميل تقرير المذكرة 08 (PDF)", data=m08_pdf_b, file_name=f"تقرير_المذكرة_08_{high_school_c.replace(' ', '_')}.{'pdf' if m08_pdf_m=='application/pdf' else 'html'}", mime=m08_pdf_m, type="primary", width="stretch", key="btn_download_m08_official_pdf")
 
         with col_dl_m08:
-            df_coord_export = pd.DataFrame(matrix_rows_pure)
             out_c_x = io.BytesIO()
             with pd.ExcelWriter(out_c_x, engine='openpyxl') as writer:
-                df_coord_export.to_excel(writer, index=False, sheet_name="الحصيلة الكمية المجمعة")
+                pd.DataFrame(matrix_rows_pure).to_excel(writer, index=False, sheet_name="الحصيلة الكمية المجمعة")
                 writer.sheets["الحصيلة الكمية المجمعة"].views.sheetView[0].rightToLeft = True
-
                 if diag_teachers_stat_rows:
-                    df_diag_export_profs = pd.DataFrame(diag_teachers_stat_rows)
-                    df_diag_export_profs.to_excel(writer, index=False, sheet_name="بطاقة أساتذة الرياضيات")
+                    pd.DataFrame(diag_teachers_stat_rows).to_excel(writer, index=False, sheet_name="بطاقة أساتذة الرياضيات")
                     writer.sheets["بطاقة أساتذة الرياضيات"].views.sheetView[0].rightToLeft = True
+            st.download_button("📊 تحميل إكسل الحصيلة", data=out_c_x.getvalue(), file_name=f"الحصيلة_الكمية_المذكرة_08_{high_school_c.replace(' ', '_')}.xlsx", mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", width="stretch")
 
-            st.download_button(
-                label="📊 تحميل إكسل الحصيلة",
-                data=out_c_x.getvalue(),
-                file_name=f"الحصيلة_الكمية_المذكرة_08_{high_school_c.replace(' ', '_')}.xlsx",
-                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                use_container_width=True
-            )
-     # -------------------------------------------------------------------------
-    # 📌 التبويب الثاني: المتابعة الفصلية وإكسل الرقمنة الوزاري (الفصل 1 / 2 / 3)
-    # -------------------------------------------------------------------------
-    with tab_terms:
+    # =========================================================================
+    # 📌 القسم 2: المتابعة الفصلية وإكسل الرقمنة الوزاري
+    # =========================================================================
+    elif active_coord_section == COORD_SECTIONS[1]:
         MINISTERIAL_14_STREAMS = [
             {"level": "السنة 1 ثانوي", "stream": "جذع مشترك علوم وتكنولوجيا", "coef": 5, "raw": "1ج م ع ت"},
             {"level": "السنة 1 ثانوي", "stream": "جذع مشترك آداب", "coef": 2, "raw": "1ج م أ"},
@@ -6392,89 +6074,23 @@ elif menu == M_COORDINATOR or "المنسق" in menu:
             {"level": "السنة 3 ثانوي", "stream": "لغات أجنبية", "coef": 2, "raw": "3 لغات أجنبية"}
         ]
 
-        st.markdown("""
-        <div style="background: linear-gradient(90deg, #1e3a8a, #047857); color: white; padding: 15px 22px; border-radius: 10px; margin-bottom: 15px;">
-            <h3 style="margin: 0; font-size: 1.25em;">📊 المتابعة الفصلية من منصة الرقمنة والبطاقة الإحصائية لأساتذة المادة</h3>
-            <p style="margin: 4px 0 0 0; font-size: 0.9em; color: #cbd5e1;">
-                رفع وثائق حجز النقاط الرسمية، ضبط بطاقة هيئة التدريس بالصفة والرتبة، وحساب معدلات الشعب الـ 14 آلياً.
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
-
+        st.markdown("### 📊 المتابعة الفصلية من منصة الرقمنة والبطاقة الإحصائية لأساتذة المادة")
         col_t_sel, col_t_kpi = st.columns([1.5, 3])
-        with col_t_sel:
-            chosen_term = st.selectbox(
-                "🎯 اختر الفصل الدراسي المطلوب معالجته وإرساله للمفتش:",
-                ["الفصل الأول", "الفصل الثاني", "الفصل الثالث"],
-                key="coord_term_tracker_choice"
-            )
-        with col_t_kpi:
-            st.info(f"💡 سيتم استخراج ومعالجة ملفات الرقمنة لـ **({chosen_term})** وحساب معدلات الشعب ومقارنتها بالتقويم التشخيصي.")
+        chosen_term = col_t_sel.selectbox("🎯 اختر الفصل الدراسي:", ["الفصل الأول", "الفصل الثاني", "الفصل الثالث"], key="coord_term_tracker_choice")
+        col_t_kpi.info(f"💡 معالجة ملفات الرقمنة لـ **({chosen_term})** وحساب معدلات الشعب ومقارنتها بالتقويم التشخيصي.")
 
-        # دالة قراءة نموذج إكسل الرقمنة الوزاري الرسمي
         def parse_ministerial_excel_file(file_obj):
             excel_file = pd.ExcelFile(file_obj)
             parsed_classes = []
-
             for sheet_name in excel_file.sheet_names:
                 try:
                     df = excel_file.parse(sheet_name, header=None)
-                    if df.empty or len(df) < 8:
-                        continue
-
-                    class_info_txt = ""
-                    for r in range(min(7, len(df))):
-                        row_str = " ".join([str(v) for v in df.iloc[r].values if pd.notna(v)])
-                        if "الفوج التربوي" in row_str or "حجز النقاط" in row_str:
-                            class_info_txt = row_str
-                            break
-
-                    detected_level = "1ج م ع ت"
-                    if "جذع مشترك آداب" in class_info_txt or "آداب" in class_info_txt:
-                        detected_level = "1ج م أ"
-                    elif "جذع مشترك علوم" in class_info_txt or "علوم" in class_info_txt or "ع ت" in class_info_txt:
-                        detected_level = "1ج م ع ت"
-                    elif "2" in class_info_txt:
-                        if any(w in class_info_txt for w in ["لغات", "ل أ", "ل.أ", "لغة"]):
-                            detected_level = "2 لغات أجنبية"
-                        elif any(w in class_info_txt for w in ["فلسفة", "آداب", "أف"]):
-                            detected_level = "2 آداب وفلسفة"
-                        elif any(w in class_info_txt for w in ["تسيير", "اقتصاد", "ت ا"]):
-                            detected_level = "2ت ا"
-                        elif any(w in class_info_txt for w in ["تقني", "هندسة", "ت ر"]):
-                            detected_level = "2 هندسة"
-                        elif any(w in class_info_txt for w in ["علوم تجريبية", "تجريبية", "ع ت"]):
-                            detected_level = "2ع ت"
-                        elif "رياضي" in class_info_txt and "تقني" not in class_info_txt:
-                            detected_level = "2رياضي"
-                        else:
-                            detected_level = "2 لغات أجنبية" if "ل" in class_info_txt else "2ع ت"
-                    elif "3" in class_info_txt:
-                        if any(w in class_info_txt for w in ["لغات", "ل أ", "ل.أ", "لغة"]):
-                            detected_level = "3 لغات أجنبية"
-                        elif any(w in class_info_txt for w in ["فلسفة", "آداب", "أف"]):
-                            detected_level = "3 آداب وفلسفة"
-                        elif any(w in class_info_txt for w in ["تسيير", "اقتصاد", "ت ا"]):
-                            detected_level = "3 ت ا"
-                        elif any(w in class_info_txt for w in ["تقني", "هندسة", "ت ر"]):
-                            detected_level = "3 هندسة"
-                        elif any(w in class_info_txt for w in ["علوم تجريبية", "تجريبية", "ع ت"]):
-                            detected_level = "3 ع ت"
-                        elif "رياضي" in class_info_txt and "تقني" not in class_info_txt:
-                            detected_level = "3رياضي"
-                        else:
-                            detected_level = "3 ع ت"
-
-                    header_idx = 7
-                    for r in range(min(12, len(df))):
-                        row_txt = " ".join([str(v) for v in df.iloc[r].values if pd.notna(v)])
-                        if "اللقب" in row_txt and "الاسم" in row_txt and "الاختبار" in row_txt:
-                            header_idx = r
-                            break
-
+                    if df.empty or len(df) < 8: continue
+                    class_info_txt = next((" ".join([str(v) for v in df.iloc[r].values if pd.notna(v)]) for r in range(min(7, len(df))) if "الفوج التربوي" in " ".join([str(v) for v in df.iloc[r].values if pd.notna(v)]) or "حجز النقاط" in " ".join([str(v) for v in df.iloc[r].values if pd.notna(v)])), "")
+                    detected_level = normalize_stream(class_info_txt) if class_info_txt else "1ج م ع ت"
+                    header_idx = next((r for r in range(min(12, len(df))) if "اللقب" in " ".join([str(v) for v in df.iloc[r].values if pd.notna(v)]) and "الاختبار" in " ".join([str(v) for v in df.iloc[r].values if pd.notna(v)])), 7)
                     headers = [str(v).strip() for v in df.iloc[header_idx].values]
-                    col_sur = 1; col_first = 2; col_eval = 4; col_test = 5; col_exam = 6
-
+                    col_sur, col_first, col_eval, col_test, col_exam = 1, 2, 4, 5, 6
                     for idx, h in enumerate(headers):
                         if "اللقب" in h: col_sur = idx
                         elif "الاسم" in h: col_first = idx
@@ -6484,429 +6100,545 @@ elif menu == M_COORDINATOR or "المنسق" in menu:
 
                     def clean_val(val):
                         if pd.isna(val): return None
-                        s = str(val).strip().replace(',', '.')
-                        m = re.search(r"\d+(\.\d+)?", s)
+                        m = re.search(r"\d+(\.\d+)?", str(val).strip().replace(',', '.'))
                         return float(m.group(0)) if m else None
 
-                    scores_list = []
-                    students_list = []
+                    scores_list, students_list = [], []
                     for r in range(header_idx + 1, len(df)):
                         row = df.iloc[r]
                         sur = str(row.iloc[col_sur]).strip() if col_sur < len(row) and pd.notna(row.iloc[col_sur]) else ""
                         fst = str(row.iloc[col_first]).strip() if col_first < len(row) and pd.notna(row.iloc[col_first]) else ""
                         full_name = f"{sur} {fst}".strip()
-
-                        if not full_name or full_name == "nan" or len(full_name) < 2:
-                            continue
-
-                        sc_eval = clean_val(row.iloc[col_eval]) if col_eval < len(row) else None
-                        sc_test = clean_val(row.iloc[col_test]) if col_test < len(row) else None
-                        sc_exam = clean_val(row.iloc[col_exam]) if col_exam < len(row) else None
-
+                        if not full_name or full_name == "nan" or len(full_name) < 2: continue
+                        sc_eval, sc_test, sc_exam = clean_val(row.iloc[col_eval]) if col_eval < len(row) else None, clean_val(row.iloc[col_test]) if col_test < len(row) else None, clean_val(row.iloc[col_exam]) if col_exam < len(row) else None
                         if sc_eval is not None and sc_test is not None and sc_exam is not None:
-                            t_avg = round((sc_eval + sc_test + (sc_exam * 2.0)) / 4.0, 2)
-                            scores_list.append(t_avg)
+                            t_avg = round((sc_eval + sc_test + (sc_exam * 2.0)) / 4.0, 2); scores_list.append(t_avg)
                         elif sc_exam is not None:
-                            t_avg = sc_exam
-                            scores_list.append(t_avg)
+                            t_avg = sc_exam; scores_list.append(t_avg)
                         else:
                             t_avg = None
-
                         students_list.append({"name": full_name, "avg": t_avg})
 
                     if scores_list:
-                        n_tot = len(students_list)
-                        n_tested = len(scores_list)
-                        n_abs = n_tot - n_tested
-                        n_pass = sum(1 for sc in scores_list if sc >= 10.0)
-                        n_fragile = sum(1 for sc in scores_list if sc < 7.0)
-                        p_rate = round((n_pass / n_tested) * 100, 1) if n_tested > 0 else 0.0
-                        c_avg = round(sum(scores_list) / n_tested, 2) if n_tested > 0 else 0.0
-
+                        n_tot, n_tested = len(students_list), len(scores_list)
+                        n_pass, n_fragile = sum(1 for sc in scores_list if sc >= 10.0), sum(1 for sc in scores_list if sc < 7.0)
                         parsed_classes.append({
-                            "sheet": sheet_name,
-                            "class_header": class_info_txt if class_info_txt else f"فوج {sheet_name}",
-                            "level": detected_level,
-                            "total": n_tot,
-                            "tested": n_tested,
-                            "absent": n_abs,
-                            "passed": n_pass,
-                            "fragile": n_fragile,
-                            "pass_rate": p_rate,
-                            "avg": c_avg,
-                            "max": max(scores_list) if scores_list else 0.0,
-                            "min": min(scores_list) if scores_list else 0.0,
-                            "students_scores": scores_list
+                            "sheet": sheet_name, "class_header": class_info_txt or f"فوج {sheet_name}", "level": detected_level,
+                            "total": n_tot, "tested": n_tested, "absent": n_tot - n_tested, "passed": n_pass, "fragile": n_fragile,
+                            "pass_rate": round((n_pass / n_tested) * 100, 1), "avg": round(sum(scores_list) / n_tested, 2),
+                            "max": max(scores_list), "min": min(scores_list), "students_scores": scores_list
                         })
                 except Exception:
                     continue
             return parsed_classes
 
-        # تهيئة تخزين أساتذة الفصل
         term_key_store = f"coord_term_teachers_{chosen_term}"
         term_tot_school_profs_key = f"term_tot_profs_{chosen_term}"
-
-        conn = get_connection()
-        try:
-            if term_key_store not in st.session_state:
-                saved_row = conn.execute("SELECT val FROM system_config WHERE key = ?", (term_key_store,)).fetchone()
-                st.session_state[term_key_store] = json.loads(saved_row["val"]) if saved_row and saved_row["val"] else []
-
-            if term_tot_school_profs_key not in st.session_state:
-                saved_tot_p = conn.execute("SELECT val FROM system_config WHERE key = ?", (term_tot_school_profs_key,)).fetchone()
-                st.session_state[term_tot_school_profs_key] = int(saved_tot_p["val"]) if saved_tot_p and str(saved_tot_p["val"]).isdigit() else max(len(st.session_state[term_key_store]), 1)
-        except Exception:
-            if term_key_store not in st.session_state: st.session_state[term_key_store] = []
-            if term_tot_school_profs_key not in st.session_state: st.session_state[term_tot_school_profs_key] = 1
-        finally:
-            conn.close()
+        if term_key_store not in st.session_state:
+            raw_s = db_get_cfg(term_key_store)
+            try: st.session_state[term_key_store] = json.loads(raw_s) if raw_s else []
+            except Exception: st.session_state[term_key_store] = []
+        if term_tot_school_profs_key not in st.session_state:
+            raw_tp = db_get_cfg(term_tot_school_profs_key)
+            st.session_state[term_tot_school_profs_key] = int(raw_tp) if raw_tp and str(raw_tp).isdigit() else max(len(st.session_state[term_key_store]), 1)
 
         def save_term_teachers_to_db():
-            conn_term = get_connection()
-            try:
-                conn_term.execute("INSERT OR REPLACE INTO system_config (key, val) VALUES (?, ?)",
-                             (term_key_store, json.dumps(st.session_state[term_key_store], ensure_ascii=False)))
-                conn_term.execute("INSERT OR REPLACE INTO system_config (key, val) VALUES (?, ?)",
-                             (term_tot_school_profs_key, str(st.session_state[term_tot_school_profs_key])))
-                conn_term.commit()
-            finally:
-                conn_term.close()
+            db_set_cfg(term_key_store, json.dumps(st.session_state[term_key_store], ensure_ascii=False))
+            db_set_cfg(term_tot_school_profs_key, str(st.session_state[term_tot_school_profs_key]))
 
-        # إحصائية أساتذة الثانوية في الفصل
-        st.markdown(f"##### 🏷️ بطاقة هيئة التدريس لمادة الرياضيات ({chosen_term}):")
         c_term_tot_col, c_term_tot_m = st.columns([1.5, 3])
         with c_term_tot_col:
-            val_in_term_tot = st.number_input(
-                "عدد أساتذة مادة الرياضيات بالثانوية (الإجمالي):",
-                min_value=1, max_value=40,
-                value=int(st.session_state[term_tot_school_profs_key]),
-                step=1,
-                key=f"inp_term_tot_profs_{chosen_term}"
-            )
+            val_in_term_tot = st.number_input("عدد أساتذة الرياضيات بالثانوية:", min_value=1, max_value=40, value=int(st.session_state[term_tot_school_profs_key]), step=1, key=f"inp_term_tot_profs_{chosen_term}")
             if val_in_term_tot != st.session_state[term_tot_school_profs_key]:
                 st.session_state[term_tot_school_profs_key] = val_in_term_tot
                 save_term_teachers_to_db()
-
         with c_term_tot_m:
             term_executed_cnt = len(st.session_state[term_key_store])
-            st.metric(
-                "مؤشر تسليم وحجز النقاط للمادة",
-                f"{term_executed_cnt} من أصل {st.session_state[term_tot_school_profs_key]} أستاذ",
-                delta=f"{round((term_executed_cnt / st.session_state[term_tot_school_profs_key]) * 100, 1)}% نسبة التنفيذ"
-            )
+            st.metric("مؤشر حجز النقاط للمادة", f"{term_executed_cnt} من أصل {st.session_state[term_tot_school_profs_key]} أستاذ", delta=f"{round((term_executed_cnt / st.session_state[term_tot_school_profs_key]) * 100, 1)}% تنفيذ")
 
-        tab_single_t, tab_batch_t = st.tabs([
-            "👤 الطريقة الأولى: كتابة اسم الأستاذ، تحديد الصفة والرتبة ورفع إكساله",
-            "⚡ الطريقة الثانية: الرفع الجماعي المباشر لعدة ملفات"
-        ])
-
+        tab_single_t, tab_batch_t = st.tabs(["👤 إضافة أستاذ فردي", "⚡ رفع جماعي لعدة ملفات"])
         with tab_single_t:
             col_t_n, col_t_st, col_t_f = st.columns([1.8, 1.4, 2.2])
-            with col_t_n:
-                t_input_name = st.text_input("اسم ولقب الأستاذ(ة):", placeholder="مثال: أ. أحمد بلاحة", key=f"t_name_in_{chosen_term}")
-            with col_t_st:
-                t_status_term = st.selectbox("الصفة المهنية:", list(TEACHER_RANKS_MAP.keys()), key=f"t_status_in_{chosen_term}")
-                t_rank_term = TEACHER_RANKS_MAP[t_status_term]
-                st.caption(f"⭐ **الرتبة المعتمدة:** الصنف ({t_rank_term})")
-            with col_t_f:
-                t_input_file = st.file_uploader("ملف إكسل الرقمنة الخاص به:", type=["xlsx", "xls"], key=f"t_file_in_{chosen_term}")
+            t_input_name = col_t_n.text_input("اسم ولقب الأستاذ(ة):", placeholder="مثال: أ. أحمد بلاحة", key=f"t_name_in_{chosen_term}")
+            t_status_term = col_t_st.selectbox("الصفة المهنية:", list(TEACHER_RANKS_MAP.keys()), key=f"t_status_in_{chosen_term}")
+            t_rank_term = TEACHER_RANKS_MAP[t_status_term]
+            col_t_st.caption(f"⭐ **الرتبة:** الصنف ({t_rank_term})")
+            t_input_file = col_t_f.file_uploader("ملف إكسل الرقمنة:", type=["xlsx", "xls"], key=f"t_file_in_{chosen_term}")
 
-            if st.button("➕ اعتماد وإضافة إكسل الأستاذ بالبطاقة الإحصائية", type="primary", key=f"btn_add_term_prof_{chosen_term}"):
+            if st.button("➕ اعتماد وإضافة إكسل الأستاذ", type="primary", key=f"btn_add_term_prof_{chosen_term}"):
                 if not t_input_name.strip() or not t_input_file:
                     st.warning("يرجى إدخال اسم الأستاذ واختيار ملف الإكسل.")
                 else:
                     try:
                         parsed_res = parse_ministerial_excel_file(t_input_file)
                         if parsed_res:
-                            st.session_state[term_key_store].append({
-                                "teacher_name": t_input_name.strip(),
-                                "status": t_status_term,
-                                "rank": t_rank_term,
-                                "classes": parsed_res,
-                                "filename": t_input_file.name
-                            })
+                            st.session_state[term_key_store].append({"teacher_name": t_input_name.strip(), "status": t_status_term, "rank": t_rank_term, "classes": parsed_res, "filename": t_input_file.name})
                             if len(st.session_state[term_key_store]) > st.session_state[term_tot_school_profs_key]:
                                 st.session_state[term_tot_school_profs_key] = len(st.session_state[term_key_store])
                             save_term_teachers_to_db()
-                            st.success(f"🎉 تم بنجاح إضافة الأستاذ ({t_input_name.strip()}) - صفة: {t_status_term} (رتبة {t_rank_term}) واستخراج {len(parsed_res)} أفواج!")
+                            st.success(f"🎉 تم اعتماد الأستاذ ({t_input_name.strip()}) واستخراج {len(parsed_res)} أفواج!")
                             st.rerun()
                         else:
-                            st.error("تعذر قراءة بيانات التلاميذ من الملف، تأكدي من تطابق النموذج مع الرقمنة.")
+                            st.error("تعذر قراءة بيانات التلاميذ من الملف.")
                     except Exception as ex:
-                        st.error(f"خطأ أثناء معالجة الملف: {ex}")
+                        st.error(f"خطأ: {ex}")
 
         with tab_batch_t:
             batch_up_files = st.file_uploader("ارفعي عدة ملفات إكسل رقمنة معاً:", type=["xlsx", "xls"], accept_multiple_files=True, key=f"batch_up_{chosen_term}")
-            if st.button("🚀 إضافة كل الملفات دفعة واحدة", key=f"btn_batch_add_{chosen_term}"):
-                if batch_up_files:
-                    count_added = 0
-                    for f_idx, bf in enumerate(batch_up_files):
-                        try:
-                            parsed_res = parse_ministerial_excel_file(bf)
-                            if parsed_res:
-                                auto_t_name = f"أستاذ(ة) {len(st.session_state[term_key_store]) + 1} ({bf.name})"
-                                st.session_state[term_key_store].append({
-                                    "teacher_name": auto_t_name,
-                                    "status": "أستاذ تعليم ثانوي",
-                                    "rank": 13,
-                                    "classes": parsed_res,
-                                    "filename": bf.name
-                                })
-                                count_added += 1
-                        except Exception: pass
-                    if count_added > 0:
-                        if len(st.session_state[term_key_store]) > st.session_state[term_tot_school_profs_key]:
-                            st.session_state[term_tot_school_profs_key] = len(st.session_state[term_key_store])
-                        save_term_teachers_to_db()
-                        st.success(f"تمت بنجاح إضافة {count_added} ملفات رقمنة للأساتذة!")
-                        st.rerun()
+            if st.button("🚀 إضافة كل الملفات دفعة واحدة", key=f"btn_batch_add_{chosen_term}") and batch_up_files:
+                count_added = 0
+                for bf in batch_up_files:
+                    try:
+                        parsed_res = parse_ministerial_excel_file(bf)
+                        if parsed_res:
+                            st.session_state[term_key_store].append({"teacher_name": f"أستاذ(ة) {len(st.session_state[term_key_store]) + 1} ({bf.name})", "status": "أستاذ تعليم ثانوي", "rank": 13, "classes": parsed_res, "filename": bf.name})
+                            count_added += 1
+                    except Exception:
+                        pass
+                if count_added > 0:
+                    if len(st.session_state[term_key_store]) > st.session_state[term_tot_school_profs_key]:
+                        st.session_state[term_tot_school_profs_key] = len(st.session_state[term_key_store])
+                    save_term_teachers_to_db()
+                    st.success(f"تمت إضافة {count_added} ملفات!")
+                    st.rerun()
 
-        # =====================================================================
-        # 📜 عرض وتوليد البطاقة الإحصائية لأساتذة مادة الرياضيات بالفصل
-        # =====================================================================
         term_teachers_stat_rows = []
         for idx, item in enumerate(st.session_state.get(term_key_store, [])):
             t_cls = item.get("classes", [])
-            tot_t_stu = sum(c["total"] for c in t_cls)
             tst_t_stu = sum(c["tested"] for c in t_cls)
-            c_avg = round(sum(c["avg"] * c["tested"] for c in t_cls) / tst_t_stu, 2) if tst_t_stu > 0 else 0.0
             p_status = item.get("status", "أستاذ تعليم ثانوي")
-            p_rank = item.get("rank", TEACHER_RANKS_MAP.get(p_status, 13))
-
             term_teachers_stat_rows.append({
-                "الرقم": idx + 1,
-                "اسم ولقب الأستاذ": item["teacher_name"],
-                "الصفة": p_status,
-                "الرتبة": p_rank,
-                "عدد الأفواج المسندة": len(t_cls),
-                "عدد التلاميذ الحاضرين": tst_t_stu,
-                "معدل مادة الأستاذ": c_avg,
+                "الرقم": idx + 1, "اسم ولقب الأستاذ": item["teacher_name"], "الصفة": p_status,
+                "الرتبة": item.get("rank", TEACHER_RANKS_MAP.get(p_status, 13)),
+                "عدد الأفواج المسندة": len(t_cls), "عدد التلاميذ الحاضرين": tst_t_stu,
+                "معدل مادة الأستاذ": round(sum(c["avg"] * c["tested"] for c in t_cls) / tst_t_stu, 2) if tst_t_stu > 0 else 0.0,
                 "حالة الإنجاز": "منفّذ وحاجز للنقاط ✅"
             })
 
         if term_teachers_stat_rows:
             st.write("---")
             c_ttl, c_clr = st.columns([3.5, 1])
-            with c_ttl:
-                st.markdown(f"##### 📜 البطاقة الإحصائية لأساتذة مادة الرياضيات بالثانوية ({chosen_term}):")
-            with c_clr:
-                if st.button("♻️ تفريغ القائمة", key=f"btn_clr_{chosen_term}"):
-                    st.session_state[term_key_store] = []
+            c_ttl.markdown(f"##### 📜 البطاقة الإحصائية لأساتذة الرياضيات ({chosen_term}):")
+            if c_clr.button("♻️ تفريغ القائمة", key=f"btn_clr_{chosen_term}"):
+                st.session_state[term_key_store] = []
+                save_term_teachers_to_db()
+                st.rerun()
+            st.dataframe(pd.DataFrame(term_teachers_stat_rows), width="stretch", hide_index=True)
+            for idx, item in enumerate(st.session_state[term_key_store]):
+                c_inf, c_rm = st.columns([4, 0.8])
+                c_inf.caption(f"👤 {item['teacher_name']} — {len(item['classes'])} أفواج ({sum(c['tested'] for c in item['classes'])} حاضر)")
+                if c_rm.button("🗑️ حذف", key=f"del_prof_{chosen_term}_{idx}"):
+                    st.session_state[term_key_store].pop(idx)
                     save_term_teachers_to_db()
                     st.rerun()
 
-            df_term_profs_stat = pd.DataFrame(term_teachers_stat_rows)
-            st.dataframe(df_term_profs_stat, use_container_width=True, hide_index=True)
-
-            for idx, item in enumerate(st.session_state[term_key_store]):
-                t_cls = item["classes"]
-                tot_t_stu = sum(c["total"] for c in t_cls)
-                tst_t_stu = sum(c["tested"] for c in t_cls)
-                c_inf, c_rm = st.columns([4, 0.8])
-                with c_inf:
-                    st.caption(f"👤 {item['teacher_name']} — {len(t_cls)} أفواج ({tot_t_stu} مسجل / {tst_t_stu} حاضر)")
-                with c_rm:
-                    if st.button("🗑️ حذف", key=f"del_prof_{chosen_term}_{idx}"):
-                        st.session_state[term_key_store].pop(idx)
-                        save_term_teachers_to_db()
-                        st.rerun()
-
-        # تجميع الأفواج
-        all_parsed_classes = []
-        for item in st.session_state.get(term_key_store, []):
-            all_parsed_classes.extend(item.get("classes", []))
-
+        all_parsed_classes = [c for item in st.session_state.get(term_key_store, []) for c in item.get("classes", [])]
         conn = get_connection()
         try:
-            diag_data = conn.execute("""
-                SELECT r.total, r.classification FROM diagnostic_results r
-                INNER JOIN students s ON r.student_id = s.id
-                WHERE r.total > 0
-            """).fetchall()
+            diag_data = conn.execute("SELECT r.total FROM diagnostic_results r INNER JOIN students s ON r.student_id = s.id WHERE r.total > 0").fetchall()
             tot_diag = len(diag_data)
             diag_passed = sum(1 for r in diag_data if float(r["total"]) >= 10.0)
-            diag_pass_rate = round((diag_passed / tot_diag) * 100, 1) if tot_diag > 0 else 0.0
             diag_fragile = sum(1 for r in diag_data if float(r["total"]) < 7.0)
+            diag_pass_rate = round((diag_passed / tot_diag) * 100, 1) if tot_diag > 0 else 0.0
             diag_fragile_rate = round((diag_fragile / tot_diag) * 100, 1) if tot_diag > 0 else 0.0
-
-            cured_count = conn.execute("""
-                SELECT COUNT(DISTINCT student_id) as c FROM remediation_activities
-                WHERE response_level LIKE '%جيد%' OR response_level LIKE '%تجاوز%'
-            """).fetchone()["c"]
+            cured_count = conn.execute("SELECT COUNT(DISTINCT student_id) as c FROM remediation_activities WHERE response_level LIKE '%جيد%' OR response_level LIKE '%تجاوز%'").fetchone()["c"]
         finally:
             conn.close()
 
-        if all_parsed_classes:
-            tot_term_tested = sum(c["tested"] for c in all_parsed_classes)
-            tot_term_passed = sum(c["passed"] for c in all_parsed_classes)
-            tot_term_fragile = sum(c["fragile"] for c in all_parsed_classes)
-            all_term_scores = []
-            for c in all_parsed_classes:
-                all_term_scores.extend(c["students_scores"])
-            term_pass_rate = round((tot_term_passed / tot_term_tested) * 100, 1) if tot_term_tested > 0 else 0.0
-            term_fragile_rate = round((tot_term_fragile / tot_term_tested) * 100, 1) if tot_term_tested > 0 else 0.0
-            term_avg_score = round(sum(all_term_scores) / len(all_term_scores), 2) if all_term_scores else 0.0
-        else:
-            tot_term_tested = 0
-            tot_term_passed = 0
-            tot_term_fragile = 0
-            term_pass_rate = 0.0
-            term_fragile_rate = 0.0
-            term_avg_score = 0.0
-
-        gain_pass = round(term_pass_rate - diag_pass_rate, 1)
-        gain_fragile = round(diag_fragile_rate - term_fragile_rate, 1)
+        tot_term_tested = sum(c["tested"] for c in all_parsed_classes)
+        tot_term_passed = sum(c["passed"] for c in all_parsed_classes)
+        tot_term_fragile = sum(c["fragile"] for c in all_parsed_classes)
+        all_term_scores = [sc for c in all_parsed_classes for sc in c["students_scores"]]
+        term_pass_rate = round((tot_term_passed / tot_term_tested) * 100, 1) if tot_term_tested > 0 else 0.0
+        term_fragile_rate = round((tot_term_fragile / tot_term_tested) * 100, 1) if tot_term_tested > 0 else 0.0
+        term_avg_score = round(sum(all_term_scores) / len(all_term_scores), 2) if all_term_scores else 0.0
 
         st.write("---")
-        st.markdown(f"##### 📈 قياس أثر المعالجة: مقارنة بين (التقويم التشخيصي) و ({chosen_term}):")
+        st.markdown(f"##### 📈 قياس أثر المعالجة: مقارنة (التشخيص) و ({chosen_term}):")
         c1, c2, c3, c4 = st.columns(4)
+        gain_pass, gain_fragile = round(term_pass_rate - diag_pass_rate, 1), round(diag_fragile_rate - term_fragile_rate, 1)
         c1.metric("نسبة التحكم والنجاح العام", f"{term_pass_rate}%", delta=f"{'+' if gain_pass>=0 else ''}{gain_pass}% مقارنة بالتشخيص")
-        c2.metric("نسبة الفئة الهشة (< 7)", f"{term_fragile_rate}%", delta=f"-{gain_fragile}% تقليص الفجوة" if gain_fragile>=0 else None, delta_color="inverse")
-        c3.metric("معدل مادة الرياضيات للمؤسسة", f"{term_avg_score} / 20", delta="معدل عام")
-        c4.metric(f"تعداد الحاضرين في {chosen_term}", f"{tot_term_tested} تلميذ")
+        c2.metric("نسبة الفئة الهشة (< 7)", f"{term_fragile_rate}%", delta=f"-{gain_fragile}% تقليص الفجوة" if gain_fragile >= 0 else None, delta_color="inverse")
+        c3.metric("معدل المادة للمؤسسة", f"{term_avg_score} / 20")
+        c4.metric(f"الحاضرون في {chosen_term}", f"{tot_term_tested} تلميذ")
 
-        # بناء مصفوفة الشعب الـ 14
-        stream_stats_payload = []
-        stream_stats_display = []
-
+        stream_stats_payload, stream_stats_display = [], []
         for spec in MINISTERIAL_14_STREAMS:
-            raw_k = spec["raw"]
-            matched_classes = [c for c in all_parsed_classes if c["level"] == raw_k]
-            if matched_classes:
-                att_c = sum(c["tested"] for c in matched_classes)
-                pass_c = sum(c["passed"] for c in matched_classes)
+            matched = [c for c in all_parsed_classes if c["level"] == spec["raw"]]
+            if matched:
+                att_c, pass_c = sum(c["tested"] for c in matched), sum(c["passed"] for c in matched)
                 p_rate = round((pass_c / att_c) * 100, 1) if att_c > 0 else 0.0
-                avg_c = round(sum(c["avg"] * c["tested"] for c in matched_classes) / att_c, 2) if att_c > 0 else 0.0
-                max_c = max(c["max"] for c in matched_classes)
-                min_c = min(c["min"] for c in matched_classes)
+                avg_c = round(sum(c["avg"] * c["tested"] for c in matched) / att_c, 2) if att_c > 0 else 0.0
+                max_c, min_c = max(c["max"] for c in matched), min(c["min"] for c in matched)
             else:
-                att_c = 0; p_rate = 0.0; pass_c = 0; avg_c = 0.0; max_c = 0.0; min_c = 0.0
+                att_c, pass_c, p_rate, avg_c, max_c, min_c = 0, 0, 0.0, 0.0, 0.0, 0.0
+            stream_stats_payload.append({"stream": spec["stream"], "level": spec["level"], "coef": spec["coef"], "attendees": att_c, "passed": pass_c, "pass_rate": p_rate, "avg": avg_c, "max": max_c, "min": min_c})
+            stream_stats_display.append({"المستوى التعليمي": spec["level"], "الشعبة": spec["stream"], "معامل المادة": spec["coef"], "تعداد الحاضرين": att_c, "الناجحون (≥ 10)": pass_c, "نسبة النجاح (%)": f"{p_rate}%", "معدل المادة": avg_c, "أعلى نقطة": max_c, "أدنى نقطة": min_c})
 
-            # 1. البيانات السحابية الرسمية للتطبيق الآخر
-            stream_stats_payload.append({
-                "stream": spec["stream"],
-                "level": spec["level"],
-                "coef": spec["coef"],
-                "attendees": att_c,
-                "passed": pass_c,
-                "pass_rate": p_rate,
-                "avg": avg_c,
-                "max": max_c,
-                "min": min_c
-            })
-
-            # 2. البيانات المعروضة في الشاشة والإكسل
-            stream_stats_display.append({
-                "المستوى التعليمي": spec["level"],
-                "الشعبة": spec["stream"],
-                "معامل المادة": spec["coef"],
-                "تعداد الحاضرين": att_c,
-                "الناجحون (≥ 10)": pass_c,
-                "نسبة النجاح (%)": f"{p_rate}%",
-                "معدل المادة": avg_c,
-                "أعلى نقطة": max_c,
-                "أدنى نقطة": min_c
-            })
-
-        st.write("")
-        st.markdown(f"##### 📋 جدول نتائج الشعب الـ 14 المستخرج لـ ({chosen_term}):")
         df_term_view = pd.DataFrame(stream_stats_display)
-        st.dataframe(df_term_view, use_container_width=True, hide_index=True)
+        st.dataframe(df_term_view, width="stretch", hide_index=True)
 
-        st.write("---")
         col_send_btn, col_xls_btn = st.columns([2.5, 1.5])
-
         with col_send_btn:
-            if st.button(
-                f"🚀 إرسال حصيلة ومتابعة {chosen_term} (مع البطاقة الإحصائية) إلى منصة السيد المفتش علي عبد الصادوق",
-                type="primary",
-                use_container_width=True,
-                key=f"btn_send_term_with_impact_{chosen_term}"
-            ):
-                with st.spinner(f"جاري إرسال حصيلة ومتابعة {chosen_term} إلى منصة المفتشية..."):
+            if st.button(f"🚀 إرسال حصيلة {chosen_term} إلى منصة السيد المفتش", type="primary", width="stretch", key=f"btn_send_term_with_impact_{chosen_term}"):
+                with st.spinner(f"جاري إرسال {chosen_term}..."):
                     try:
-                        safe_school_key = re.sub(r'[.$#\[\]/\\]', '_', high_school_c.strip())
-                        if not safe_school_key or "..." in safe_school_key:
-                            safe_school_key = "ثانوية_المؤسسة"
-
-                        encoded_school_key = urllib.parse.quote(safe_school_key)
+                        _, encoded_school_key = get_school_keys(high_school_c)
                         encoded_term = urllib.parse.quote(chosen_term)
-
                         n_school_profs = int(st.session_state[term_tot_school_profs_key])
                         n_exec_profs = len(st.session_state[term_key_store])
+                        now_s = algeria_now_dt().strftime('%d/%m/%Y %H:%M')
 
                         current_term_data = sanitize_firebase({
-                            "sent_at": date.today().strftime('%d/%m/%Y %H:%M'),
-                            "term": chosen_term,
-                            "teachers_statistics": {
-                                "total_school_teachers": n_school_profs,
-                                "executed_teachers_count": n_exec_profs,
-                                "execution_rate": f"{round((n_exec_profs / n_school_profs) * 100, 1)}%" if n_school_profs > 0 else "0%",
-                                "teachers_list": term_teachers_stat_rows
-                            },
-                            "pass_rate": term_pass_rate,
-                            "fragile_rate": term_fragile_rate,
-                            "term_avg": term_avg_score,
-                            "tested_students": tot_term_tested,
-                            "passed_students": tot_term_passed,
-                            "fragile_students": tot_term_fragile,
-                            "cured_students": cured_count,
-                            "stream_stats": stream_stats_payload
+                            "sent_at": now_s, "term": chosen_term,
+                            "teachers_statistics": {"total_school_teachers": n_school_profs, "executed_teachers_count": n_exec_profs, "execution_rate": f"{round((n_exec_profs / n_school_profs) * 100, 1)}%" if n_school_profs > 0 else "0%", "teachers_list": term_teachers_stat_rows},
+                            "pass_rate": term_pass_rate, "fragile_rate": term_fragile_rate, "term_avg": term_avg_score,
+                            "tested_students": tot_term_tested, "passed_students": tot_term_passed, "fragile_students": tot_term_fragile,
+                            "cured_students": cured_count, "stream_stats": stream_stats_payload
                         })
-
-                        diagnostic_baseline = sanitize_firebase({
-                            "pass_rate": diag_pass_rate,
-                            "fragile_rate": diag_fragile_rate,
-                            "tested_students": tot_diag,
-                            "passed_students": diag_passed,
-                            "fragile_students": diag_fragile
-                        })
-
-                        FIREBASE_URL = "https://oran03-maths-default-rtdb.firebaseio.com/reports"
-
-                        base_payload = sanitize_firebase({
-                            "school_name": high_school_c,
-                            "coordinator_name": coord_name_c,
-                            "school_year": s_year_c,
-                            "total_math_teachers": n_school_profs,
-                            "last_updated": date.today().strftime('%d/%m/%Y %H:%M'),
-                            "diagnostic_baseline": diagnostic_baseline
-                        })
-
-                        requests.patch(f"{FIREBASE_URL}/{encoded_school_key}.json", json=base_payload, timeout=12)
-
-                        term_url = f"{FIREBASE_URL}/{encoded_school_key}/term_reports/{encoded_term}.json"
-                        resp = requests.put(term_url, json=current_term_data, timeout=12)
-
+                        requests.patch(f"{FIREBASE_REPORTS_URL}/{encoded_school_key}.json", json=sanitize_firebase({
+                            "school_name": high_school_c, "coordinator_name": coord_name_c, "school_year": s_year_c,
+                            "total_math_teachers": n_school_profs, "last_updated": now_s,
+                            "diagnostic_baseline": {"pass_rate": diag_pass_rate, "fragile_rate": diag_fragile_rate, "tested_students": tot_diag, "passed_students": diag_passed, "fragile_students": diag_fragile}
+                        }), timeout=12)
+                        resp = requests.put(f"{FIREBASE_REPORTS_URL}/{encoded_school_key}/term_reports/{encoded_term}.json", json=current_term_data, timeout=12)
                         if resp.status_code == 200:
-                            st.success(f"🎉 تم بنجاح إرسال وتثبيت تقرير ({chosen_term}) متضمناً البطاقة الإحصائية لأساتذة الرياضيات ({n_exec_profs} من {n_school_profs}) لثانوية ({high_school_c}) في منصة السيد المفتش!")
+                            patch_school_receipt(f"term_{chosen_term}", {"type": chosen_term, "pass_rate": term_pass_rate, "avg": term_avg_score})
+                            st.success(f"🎉 تم إرسال تقرير ({chosen_term}) ووصل إشعار الاستلام إلى منصة السيد المفتش!")
                             st.balloons()
                         else:
-                            st.error(f"خطأ في الاتصال بالسحابة ({resp.status_code}): {resp.text}")
+                            st.error(f"خطأ ({resp.status_code})")
                     except Exception as ex:
                         st.error(f"تعذر الاتصال بالسحابة: {ex}")
-
         with col_xls_btn:
             out_b = io.BytesIO()
             with pd.ExcelWriter(out_b, engine='openpyxl') as writer:
                 df_term_view.to_excel(writer, index=False, sheet_name=chosen_term)
                 writer.sheets[chosen_term].views.sheetView[0].rightToLeft = True
-
                 if term_teachers_stat_rows:
-                    df_term_export_profs = pd.DataFrame(term_teachers_stat_rows)
-                    df_term_export_profs.to_excel(writer, index=False, sheet_name="بطاقة أساتذة الرياضيات")
+                    pd.DataFrame(term_teachers_stat_rows).to_excel(writer, index=False, sheet_name="بطاقة أساتذة الرياضيات")
                     writer.sheets["بطاقة أساتذة الرياضيات"].views.sheetView[0].rightToLeft = True
+            st.download_button(f"📥 تحميل حصيلة {chosen_term} (Excel)", data=out_b.getvalue(), file_name=f"حصيلة_{chosen_term}_{high_school_c.replace(' ', '_')}.xlsx", mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", width="stretch")
 
-            st.download_button(
-                label=f"📥 تحميل حصيلة {chosen_term} (Excel)",
-                data=out_b.getvalue(),
-                file_name=f"حصيلة_{chosen_term}_{high_school_c.replace(' ', '_')}.xlsx",
-                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                use_container_width=True
+    # =========================================================================
+    # 📌 القسم 3: متابعة تنفيذ البرنامج + سجل التنسيق + مواضيع الامتحانات (مذكرة 25/11)
+    # =========================================================================
+    elif active_coord_section == COORD_SECTIONS[2]:
+        st.markdown("""
+        <div class="art-card" style="border-right-color:#1e3a8a; background:rgba(30,58,138,0.06); padding:12px 18px; border-radius:8px; margin-bottom:15px;">
+            <b style="color:#1e3a8a; font-size:1.05em;">📜 تعليمات السيد مفتش التربية الوطنية (مذكرة 2026/11/25):</b><br>
+            • <b>1. المجلس التنسيقي (2026/11/26):</b> متابعة تنفيذ البرنامج للفصل الأول إلى غاية <b>17 ديسمبر 2026</b>، وإرسال ملف <b>Excel</b> باسم الثانوية.<br>
+            • <b>2. مواضيع الامتحانات (2026/12/13):</b> إرسال المواضيع بصيغتي <b>Word و PDF</b> مرفقة بالتصحيح والتنقيط، وتدوين مخرجات التنسيق.
+        </div>
+        """, unsafe_allow_html=True)
+
+        prog_cfg_key = f"prog_tracking_{high_school_c}"
+        council_cfg_key = f"council_minutes_{high_school_c}"
+        DEFAULT_PROG_DATA = {
+            "س1": [{"الشعبة": "1ج م ع ت 1", "الفقرة": "", "اسابيع_التاخر": 0, "السبب": "", "الاقتراح": ""}, {"الشعبة": "1ج م أ 1", "الفقرة": "", "اسابيع_التاخر": 0, "السبب": "", "الاقتراح": ""}],
+            "س2": [{"الشعبة": "2ع ت 1", "الفقرة": "", "اسابيع_التاخر": 0, "السبب": "", "الاقتراح": ""}, {"الشعبة": "2 آداب وفلسفة", "الفقرة": "", "اسابيع_التاخر": 0, "السبب": "", "الاقتراح": ""}],
+            "س3": [{"الشعبة": "3 ع ت 1", "الفقرة": "", "اسابيع_التاخر": 0, "السبب": "", "الاقتراح": ""}, {"الشعبة": "3 آداب وفلسفة", "الفقرة": "", "اسابيع_التاخر": 0, "السبب": "", "الاقتراح": ""}],
+        }
+
+        if prog_cfg_key not in st.session_state:
+            raw_p = db_get_cfg(prog_cfg_key)
+            try: st.session_state[prog_cfg_key] = json.loads(raw_p) if raw_p else DEFAULT_PROG_DATA
+            except Exception: st.session_state[prog_cfg_key] = DEFAULT_PROG_DATA
+
+        if council_cfg_key not in st.session_state:
+            raw_c = db_get_cfg(council_cfg_key)
+            try:
+                st.session_state[council_cfg_key] = json.loads(raw_c) if raw_c else {
+                    "meeting_date": "2026-11-26", "attendees_count": int(st.session_state.get("diag_school_total_profs", 6)),
+                    "summary": "1. معاينة نسبة تقدم تنفيذ البرنامج في المستويات الثلاثة (س1، س2، س3).\n2. توحيد مواضيع امتحانات الفصل الأول وضبط معايير التصحيح والتنقيط.\n3. برمجة حصص تعويضية أو دمج تعلمات لتدارك التأخر المسجل."
+                }
+            except Exception:
+                st.session_state[council_cfg_key] = {"meeting_date": "2026-11-26", "attendees_count": 6, "summary": ""}
+
+        def build_official_program_excel(school_title, data_dict):
+            wb = Workbook()
+            default_ws = wb.active
+            thin_side = Side(style="thin", color="FF000000")
+            border_all = Border(left=thin_side, right=thin_side, top=thin_side, bottom=thin_side)
+            for s_code, lvl_label, hdr_hex, lvl_hex in [
+                ("س1", "المستوى: السنة الأولى ثانوي", "FFCCC1DA", "FF8EB4E3"),
+                ("س2", "المستوى: السنة الثانية ثانوي", "FFFAC090", "FFFAC090"),
+                ("س3", "المستوى: السنة الثالثة ثانوي", "FFE6B9B8", "FFE6B9B8"),
+            ]:
+                ws = wb.create_sheet(title=s_code)
+                ws.views.sheetView[0].rightToLeft = True
+                ws.merge_cells("B1:F1"); ws["B1"] = "الجمهورية الجزائرية الديمقراطية الشعبية"
+                ws.merge_cells("B2:F2"); ws["B2"] = "وزارة التربية الوطنية"
+                ws.merge_cells("B3:F3"); ws["B3"] = "المفتشية العامة للتربية الوطنية"
+                ws.merge_cells("B4:F4"); ws["B4"] = "المادة: الرياضيات"
+                ws.merge_cells("G4:H4"); ws["G4"] = lvl_label
+                ws.merge_cells("B5:F5"); ws["B5"] = "متابعة تنفيذ البرنامج (الفصل -1- ) - 2026-2027"
+                ws.merge_cells("G5:H5"); ws["G5"] = "إلى غاية 17 ديسمبر 2026"
+                ws.merge_cells("A6:F6"); ws["A6"] = ""
+                ws.merge_cells("G6:H6"); ws["G6"] = "السنة الدراسية : 2026-2027"
+                for r_idx in range(1, 4):
+                    ws[f"B{r_idx}"].font = Font(name="Arial", size=12, bold=True)
+                    ws[f"B{r_idx}"].alignment = Alignment(horizontal="center", vertical="center")
+                for coord, fhex in {"B4": "FFE6E0EC", "G4": lvl_hex, "B5": "FFFCD5B5", "G5": "FFFFFF00", "A6": "FFC3D69B", "G6": "FFFCD5B5"}.items():
+                    ws[coord].fill = PatternFill("solid", fgColor=fhex)
+                    ws[coord].font = Font(name="Arial", size=11, bold=True)
+                    ws[coord].alignment = Alignment(horizontal="center", vertical="center")
+                headers_7 = ["رقم الولاية", "الولاية", "الثانوية", "الشعبة (الفوج التربوي)", "عنوان الفقرة المعالجة في آخر حصة", "عدد أسابيع التأخر بأكثر من ثلاث أسابيع (>3) بالرجوع إلى التدرجات وآليات تنفيذها", "سبب التأخر", "الاقتراح (التعديل البيداغوجي)"]
+                for col_i, h_text in enumerate(headers_7, 1):
+                    cell = ws.cell(row=7, column=col_i, value=h_text)
+                    cell.fill = PatternFill("solid", fgColor="FFCCC1DA" if (s_code == "س1" or col_i == 5) else hdr_hex)
+                    cell.font = Font(name="Arial", size=10, bold=True)
+                    cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+                    cell.border = border_all
+                ws.row_dimensions[7].height = 42
+                rows_list = data_dict.get(s_code, []) or [{"الشعبة": "", "الفقرة": "", "اسابيع_التاخر": 0, "السبب": "", "الاقتراح": ""}]
+                for r_offset, item in enumerate(rows_list):
+                    curr_r = 8 + r_offset
+                    for col_i, val in enumerate([31, "وهران", f"ثانوية {school_title}", item.get("الشعبة", ""), item.get("الفقرة", ""), int(item.get("اسابيع_التاخر", 0) or 0), item.get("السبب", ""), item.get("الاقتراح", "")], 1):
+                        c = ws.cell(row=curr_r, column=col_i, value=val)
+                        c.font = Font(name="Arial", size=10); c.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True); c.border = border_all
+                for c_let, w_val in {"A": 12, "B": 12, "C": 24, "D": 24, "E": 34, "F": 24, "G": 26, "H": 28}.items():
+                    ws.column_dimensions[c_let].width = w_val
+            wb.remove(default_ws)
+            out_stream = io.BytesIO()
+            wb.save(out_stream)
+            return out_stream.getvalue()
+
+        sub_t1, sub_t2, sub_t3 = st.tabs(["1️⃣ متابعة البرنامج (س1/س2/س3)", "2️⃣ سجل التنسيق (26/11)", "3️⃣ مواضيع الامتحانات (Word & PDF)"])
+        with sub_t1:
+            lvl_tabs = st.tabs(["📘 س1: الأولى ثانوي", "📙 س2: الثانية ثانوي", "🎓 س3: الثالثة ثانوي"])
+            updated_prog = {}
+            for t_obj, s_key in zip(lvl_tabs, ["س1", "س2", "س3"]):
+                with t_obj:
+                    edited_df = st.data_editor(
+                        pd.DataFrame(st.session_state[prog_cfg_key].get(s_key, [])),
+                        num_rows="dynamic", width="stretch", key=f"editor_prog_{s_key}",
+                        column_config={
+                            "الشعبة": st.column_config.TextColumn("الشعبة (الفوج التربوي)", width="medium"),
+                            "الفقرة": st.column_config.TextColumn("عنوان الفقرة المعالجة في آخر حصة", width="large"),
+                            "اسابيع_التاخر": st.column_config.NumberColumn("عدد أسابيع التأخر (>3)", min_value=0, max_value=15, step=1),
+                            "السبب": st.column_config.TextColumn("سبب التأخر", width="medium"),
+                            "الاقتراح": st.column_config.TextColumn("الاقتراح (التعديل البيداغوجي)", width="medium"),
+                        }
+                    )
+                    updated_prog[s_key] = edited_df.fillna("").to_dict(orient="records")
+
+            if st.button("💾 حفظ التعديلات محلياً", key="btn_save_prog_local"):
+                st.session_state[prog_cfg_key] = updated_prog
+                db_set_cfg(prog_cfg_key, json.dumps(updated_prog, ensure_ascii=False))
+                st.success("✅ تم حفظ جدول متابعة تنفيذ البرنامج محلياً.")
+
+            st.write("---")
+            col_p_xls, col_p_cloud = st.columns([1.8, 2.2])
+            col_p_xls.download_button(f"📥 تحميل Excel الرسمي (ثانوية {high_school_c})", data=build_official_program_excel(high_school_c, updated_prog), file_name=f"متابعة_تنفيذ_البرنامج_ثانوية_{high_school_c.replace(' ', '_')}.xlsx", mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", width="stretch")
+            if col_p_cloud.button("🚀 إرسال متابعة البرنامج إلى منصة المفتش", type="primary", width="stretch", key="btn_send_prog_cloud"):
+                st.session_state[prog_cfg_key] = updated_prog
+                db_set_cfg(prog_cfg_key, json.dumps(updated_prog, ensure_ascii=False))
+                with st.spinner("جاري الإرسال..."):
+                    try:
+                        _, enc_sk = get_school_keys(high_school_c)
+                        r_put = requests.put(f"{FIREBASE_REPORTS_URL}/{enc_sk}/program_tracking.json", json=sanitize_firebase({"sent_at": algeria_now_dt().strftime('%d/%m/%Y %H:%M'), "deadline_ref": "2026/12/17", "sheets": updated_prog}), timeout=12)
+                        if r_put.status_code == 200:
+                            patch_school_receipt("program_tracking", {"type": "متابعة تنفيذ البرنامج (25/11)"})
+                            st.success("🎉 تم إرسال متابعة تنفيذ البرنامج ووصل إشعار الاستلام إلى منصة السيد المفتش!")
+                            st.balloons()
+                        else:
+                            st.error(f"خطأ ({r_put.status_code})")
+                    except Exception as ex:
+                        st.error(f"تعذر الاتصال بالسحابة: {ex}")
+
+        with sub_t2:
+            c_m1, c_m2 = st.columns(2)
+            m_date = c_m1.text_input("تاريخ المجلس التنسيقي:", value=st.session_state[council_cfg_key].get("meeting_date", "2026-11-26"), key="in_council_date")
+            m_att = c_m2.number_input("عدد الأساتذة الحاضرين:", min_value=1, max_value=40, value=int(st.session_state[council_cfg_key].get("attendees_count", 6)), key="in_council_att")
+            m_summary = st.text_area("مخرجات وقرارات التنسيق:", value=st.session_state[council_cfg_key].get("summary", ""), height=160, key="in_council_summary")
+            col_cm_save, col_cm_pdf = st.columns(2)
+            if col_cm_save.button("🚀 حفظ وإرسال مخرجات سجل التنسيق للمفتش", type="primary", width="stretch", key="btn_send_council"):
+                council_obj = {"meeting_date": m_date.strip(), "attendees_count": int(m_att), "summary": m_summary.strip(), "sent_at": algeria_now_dt().strftime('%d/%m/%Y %H:%M')}
+                st.session_state[council_cfg_key] = council_obj
+                db_set_cfg(council_cfg_key, json.dumps(council_obj, ensure_ascii=False))
+                try:
+                    _, enc_sk = get_school_keys(high_school_c)
+                    rc = requests.put(f"{FIREBASE_REPORTS_URL}/{enc_sk}/council_minutes.json", json=sanitize_firebase(council_obj), timeout=10)
+                    if rc.status_code == 200:
+                        patch_school_receipt("council_minutes", {"type": "سجل التنسيق", "date": m_date.strip()})
+                        st.success("✅ تم حفظ وإرسال مخرجات المجلس التنسيقي ووصلت إلى المفتش!")
+                    else:
+                        st.error(f"خطأ ({rc.status_code})")
+                except Exception as ex:
+                    st.error(f"خطأ في الاتصال: {ex}")
+            c_pdf_b, c_pdf_m = convert_html_to_pdf(f"<div style='border:2px solid #000;padding:18px;line-height:1.9;'><h3 style='text-align:center;margin:0;'>مستخرج سجل التنسيق الداخلي لمادة الرياضيات</h3><p style='text-align:center;'><b>ثانوية {high_school_c}</b> — وهران 03</p><hr><p><b>التاريخ:</b> {m_date} | <b>المنسق:</b> {coord_name_c} | <b>الحضور:</b> {m_att}</p><div style='background:#f8fafc;border:1px solid #cbd5e1;padding:12px;white-space:pre-line;'>{m_summary}</div></div>")
+            col_cm_pdf.download_button("🖨️ تحميل مستخرج سجل التنسيق (PDF)", data=c_pdf_b, file_name=f"سجل_التنسيق_{high_school_c.replace(' ', '_')}.{'pdf' if c_pdf_m=='application/pdf' else 'html'}", mime=c_pdf_m, width="stretch")
+
+        with sub_t3:
+            st.info("💡 ارفع لكل شعبة ملف **Word** (أو `.tex`) وملف **PDF** يشمل الموضوع + التصحيح النموذجي + التنقيط (الحد الأقصى 4 ميغابايت).")
+            col_ex_lvl, col_ex_term = st.columns([2, 1.2])
+            ex_stream = col_ex_lvl.selectbox("المستوى والشعبة:", OFFICIAL_STREAMS, key="ex_sub_stream")
+            ex_note = col_ex_term.text_input("ملاحظة (اختياري):", value="الموضوع + التصحيح والتنقيط", key="ex_sub_note")
+            col_up_w, col_up_p = st.columns(2)
+            up_word_file = col_up_w.file_uploader("1. ملف Word / LaTeX:", type=["docx", "doc", "tex"], key="ex_up_word")
+            up_pdf_file = col_up_p.file_uploader("2. ملف PDF:", type=["pdf"], key="ex_up_pdf")
+
+            if st.button("🚀 إرسال ملفات الامتحان إلى منصة السيد المفتش", type="primary", width="stretch", key="btn_send_exam_files"):
+                if not up_word_file or not up_pdf_file:
+                    st.warning("⚠️ يرجى إرفاق الملفين معاً (Word/LaTeX و PDF).")
+                elif up_word_file.size > 4 * 1024 * 1024 or up_pdf_file.size > 4 * 1024 * 1024:
+                    st.error("⚠️ حجم أحد الملفين يتجاوز 4 ميغابايت.")
+                else:
+                    with st.spinner("جاري رفع مواضيع الامتحان..."):
+                        try:
+                            _, enc_sk = get_school_keys(high_school_c)
+                            safe_stream_key = re.sub(r'[.$#\[\]/\\ ]', '_', ex_stream)
+                            enc_stream_k = urllib.parse.quote(safe_stream_key)
+                            now_s = algeria_now_dt().strftime('%d/%m/%Y %H:%M')
+                            exam_payload = sanitize_firebase({
+                                "school_name": high_school_c, "coordinator_name": coord_name_c, "stream": ex_stream, "note": ex_note,
+                                "sent_at": now_s, "word_filename": up_word_file.name,
+                                "word_b64": base64.b64encode(up_word_file.getvalue()).decode("utf-8"),
+                                "pdf_filename": up_pdf_file.name,
+                                "pdf_b64": base64.b64encode(up_pdf_file.getvalue()).decode("utf-8")
+                            })
+                            requests.patch(f"{FIREBASE_REPORTS_URL}/{enc_sk}/exams_submitted_index.json",
+                                           json={safe_stream_key: {"stream": ex_stream, "sent_at": now_s, "word": up_word_file.name, "pdf": up_pdf_file.name}}, timeout=10)
+                            re_put = requests.put(f"{FIREBASE_EXAMS_URL}/{enc_sk}/{enc_stream_k}.json", json=exam_payload, timeout=20)
+                            if re_put.status_code == 200:
+                                patch_school_receipt(f"exam_{safe_stream_key}", {"type": f"موضوع امتحان ({ex_stream})"})
+                                st.success(f"🎉 تم إرسال موضوع وتصحيح ({ex_stream}) ووصل إشعار الاستلام إلى السيد المفتش!")
+                                st.balloons()
+                            else:
+                                st.error(f"فشل الرفع ({re_put.status_code})")
+                        except Exception as ex:
+                            st.error(f"خطأ أثناء الرفع: {ex}")
+
+    # =========================================================================
+    # 📌 القسم 4: برمجة وإرسال الندوات الداخلية إلى السيد المفتش
+    # =========================================================================
+    elif active_coord_section == COORD_SECTIONS[3]:
+        st.markdown("""
+        <div class="art-card" style="border-right-color:#047857; background:rgba(4,120,87,0.06); padding:12px 18px; border-radius:8px; margin-bottom:15px;">
+            <b style="color:#047857; font-size:1.05em;">🎓 فضاء برمجة الندوات الداخلية لمادة الرياضيات:</b><br>
+            قم ببرمجة الندوات الداخلية (اليوم، الأستاذ المؤطر، والأساتذة الحاضرين عنده) ثم أرسلها إلى منصة السيد المفتش؛ ليصله <b>إشعار وصول فوري وتنبيه تلقائي في يوم الندوة</b>.
+        </div>
+        """, unsafe_allow_html=True)
+
+        if st.session_state.get("sem_flash_msg"):
+            st.success(st.session_state.pop("sem_flash_msg"))
+
+        sem_cfg_key = f"internal_seminars_{high_school_c}"
+        if sem_cfg_key not in st.session_state:
+            raw_sm = db_get_cfg(sem_cfg_key)
+            try:
+                st.session_state[sem_cfg_key] = json.loads(raw_sm) if raw_sm else []
+            except Exception:
+                st.session_state[sem_cfg_key] = []
+
+            if not st.session_state[sem_cfg_key] and raw_sems_cloud:
+                st.session_state[sem_cfg_key] = [s for s in raw_sems_cloud if isinstance(s, dict)]
+
+        def save_seminars_local():
+            db_set_cfg(sem_cfg_key, json.dumps(st.session_state[sem_cfg_key], ensure_ascii=False))
+
+        def sync_seminars_to_firebase():
+            _, enc_sk = get_school_keys(high_school_c)
+            now_s = algeria_now_dt().strftime("%Y-%m-%d %H:%M")
+            payload = sanitize_firebase({
+                "school_name": high_school_c, "coordinator_name": coord_name_c,
+                "updated_at": now_s, "seminars": st.session_state[sem_cfg_key]
+            })
+            r_put = requests.put(f"{FIREBASE_SEMINARS_URL}/{enc_sk}.json", json=payload, timeout=12)
+            if r_put.status_code == 200:
+                latest_tr = st.session_state[sem_cfg_key][-1]["trainer"] if st.session_state[sem_cfg_key] else "—"
+                patch_school_receipt("internal_seminars", {"type": "الندوات الداخلية", "count": len(st.session_state[sem_cfg_key]), "latest_trainer": latest_tr})
+            return r_put
+
+        with st.container(border=True):
+            st.markdown("##### ➕ برمجة ندوة داخلية جديدة:")
+            algeria_today = algeria_now_dt().date()
+            c_s1, c_s2, c_s3 = st.columns([1.3, 1.0, 2.0])
+            sem_date_val = c_s1.date_input("📅 يوم (تاريخ) الندوة:", value=algeria_today, key="in_sem_date")
+            sem_time_val = c_s2.text_input("⏰ التوقيت:", value="10:00", key="in_sem_time")
+            sem_trainer = c_s3.text_input("👨‍🏫 الأستاذ المؤطر (تُقام عنده الندوة):", placeholder="مثال: الأستاذ(ة) بن علي محمد", key="in_sem_trainer")
+
+            c_s4, c_s5 = st.columns([1.5, 1.5])
+            sem_topic = c_s4.text_input("📘 موضوع الندوة الداخلية:", placeholder="مثال: تسيير حصة الأعمال الموجهة / درس الدوال", key="in_sem_topic")
+            sem_room = c_s5.text_input("🏫 القسم / القاعة (اختياري):", placeholder="مثال: قاعة 04 / قسم 2ع ت 1", key="in_sem_room")
+
+            sem_attendees_raw = st.text_area(
+                "👥 الأساتذة الذين يحضرون عنده (كل أستاذ في سطر أو افصل بينهم بفاصلة):",
+                placeholder="مثال:\nأ. ديداوي سومية\nأ. قويدر أحمد\nأ. مراح ليلى", height=100, key="in_sem_attendees"
             )
+
+            if st.button("➕ إضافة الندوة إلى البرنامج وإرسالها للمفتش", type="primary", width="stretch", key="btn_add_sync_sem"):
+                if not sem_trainer.strip():
+                    st.warning("⚠️ يرجى كتابة اسم الأستاذ المؤطر.")
+                elif not sem_attendees_raw.strip():
+                    st.warning("⚠️ يرجى كتابة أسماء الأساتذة الحاضرين.")
+                else:
+                    att_list = [x.strip() for x in re.split(r'[\n،,]', sem_attendees_raw) if x.strip()]
+                    new_sem = {
+                        "id": str(uuid.uuid4())[:8], "date": sem_date_val.strftime("%Y-%m-%d"),
+                        "time": sem_time_val.strip(), "trainer": sem_trainer.strip(),
+                        "topic": sem_topic.strip() or "ندوة داخلية وتبادل الزيارات",
+                        "room": sem_room.strip(), "attendees": att_list,
+                        "attendees_text": " ، ".join(att_list), "created_at": algeria_today.strftime("%Y-%m-%d")
+                    }
+                    st.session_state[sem_cfg_key].append(new_sem)
+                    st.session_state[sem_cfg_key] = sorted(st.session_state[sem_cfg_key], key=lambda x: x["date"])
+                    save_seminars_local()
+                    try:
+                        resp_s = sync_seminars_to_firebase()
+                        if resp_s.status_code == 200:
+                            st.session_state["sem_flash_msg"] = f"🎉 تم حفظ الندوة ليوم ({new_sem['date']}) عند الأستاذ المؤطر ({new_sem['trainer']}) وإرسال إشعار وصولها فوراً إلى منصة السيد المفتش!"
+                            st.balloons()
+                            st.rerun()
+                        else:
+                            st.warning(f"حُفظت محلياً ولكن تعذر الإرسال للسحابة ({resp_s.status_code}).")
+                    except Exception as ex:
+                        st.warning(f"حُفظت محلياً، تعذر الاتصال بالسحابة: {ex}")
+
+        st.write("---")
+        st.markdown("##### 📋 قائمة الندوات الداخلية المبرمجة لثانويتكم:")
+        if not st.session_state[sem_cfg_key]:
+            st.info("لا توجد ندوات داخلية مبرمجة حالياً.")
+        else:
+            for idx, sm in enumerate(st.session_state[sem_cfg_key]):
+                with st.container(border=True):
+                    cs_info, cs_del = st.columns([4.5, 0.8])
+                    cs_info.markdown(
+                        f"📅 **التاريخ:** `{sm['date']}` ({sm.get('time', '—')}) &nbsp;|&nbsp; "
+                        f"👨‍🏫 **الأستاذ المؤطر:** <b style='color:#1e3a8a;'>{sm['trainer']}</b> &nbsp;|&nbsp; "
+                        f"📘 **الموضوع:** {sm.get('topic', '—')} &nbsp;|&nbsp; <span style='color:#16a34a;'>🟢 مرسلة للمفتش</span>",
+                        unsafe_allow_html=True
+                    )
+                    cs_info.caption(f"👥 الأساتذة الحاضرون ({len(sm.get('attendees', []))}): {sm.get('attendees_text', '')}  |  🏫 المكان: {sm.get('room') or '—'}")
+                    if cs_del.button("🗑️ حذف", key=f"del_sem_{idx}_{sm.get('id', idx)}", width="stretch"):
+                        st.session_state[sem_cfg_key].pop(idx)
+                        save_seminars_local()
+                        try: sync_seminars_to_firebase()
+                        except Exception: pass
+                        st.rerun()
+
+            col_sem_sync, col_sem_pdf = st.columns(2)
+            if col_sem_sync.button("🔄 إعادة مزامنة كل الندوات مع منصة المفتش", width="stretch", key="btn_resync_sems"):
+                try:
+                    r_s = sync_seminars_to_firebase()
+                    if r_s.status_code == 200:
+                        st.success("✅ تمت مزامنة جدول الندوات الداخلية وإرسال إشعار الوصول إلى منصة السيد المفتش.")
+                    else:
+                        st.error(f"خطأ في المزامنة: {r_s.status_code}")
+                except Exception as ex:
+                    st.error(f"تعذر الاتصال: {ex}")
+
+            sem_rows_html = "".join([
+                f"<tr><td style='border:1px solid #000;padding:5px;text-align:center;'>{i}</td><td style='border:1px solid #000;padding:5px;text-align:center;font-weight:bold;'>{sm['date']} ({sm.get('time','')})</td><td style='border:1px solid #000;padding:5px;font-weight:bold;'>{sm['trainer']}</td><td style='border:1px solid #000;padding:5px;'>{sm.get('topic','—')}</td><td style='border:1px solid #000;padding:5px;'>{sm.get('attendees_text','—')}</td></tr>"
+                for i, sm in enumerate(st.session_state[sem_cfg_key], 1)
+            ])
+            sem_pdf_html = f"<div style='border:2px solid #000;padding:16px;'><h3 style='text-align:center;margin:0;'>رزنامة الندوات الداخلية لمادة الرياضيات</h3><p style='text-align:center;margin:4px 0 12px 0;'><b>ثانوية {high_school_c}</b> — الموسم الدراسي {s_year_c}</p><table style='width:100%;border-collapse:collapse;font-size:11px;'><thead><tr style='background:#f1f5f9;'><th style='border:1px solid #000;padding:6px;'>م</th><th style='border:1px solid #000;padding:6px;'>التاريخ والساعة</th><th style='border:1px solid #000;padding:6px;'>الأستاذ المؤطر</th><th style='border:1px solid #000;padding:6px;'>الموضوع</th><th style='border:1px solid #000;padding:6px;'>الأساتذة الحاضرون</th></tr></thead><tbody>{sem_rows_html}</tbody></table></div>"
+            s_pdf_b, s_pdf_m = convert_html_to_pdf(sem_pdf_html)
+         col_sem_pdf.download_button("🖨️ تحميل رزنامة الندوات الداخلية (PDF)", data=s_pdf_b, file_name=f"رزنامة_الندوات_الداخلية_{high_school_c.replace(' ', '_')}.{'pdf' if s_pdf_m == 'application/pdf' else 'html'}", mime=s_pdf_m, width="stretch")  
 # ----------------- التذييل -----------------
 st.sidebar.divider()
-if st.sidebar.button("🚪 تسجيل الخروج / العودة للواجهة الرسمية", use_container_width=True, key="sidebar_logout_btn"):
+if st.sidebar.button("🚪 تسجيل الخروج / العودة للواجهة الرسمية",width="stretch", key="sidebar_logout_btn"):
     st.session_state.entered = False
     st.rerun()
 
